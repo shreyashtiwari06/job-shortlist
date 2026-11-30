@@ -1,5 +1,7 @@
 # Handover: job-shortlist tool (for Claude in a new account)
 
+_Last updated: 27 Nov 2026._
+
 Read this whole file before helping. It describes a working tool built for Shreyash and his friend Akanksha, how it runs, how the daily AI review is done, the rules learned so far, and what's planned next. Keep the same approach and tone: simple English, short, practical, honest about limits, no hype.
 
 ## 1. What the tool is
@@ -110,17 +112,35 @@ Only use facts from `profiles.md`. Never exaggerate numbers or invent skills.
 - When one company posts the same role at several levels (Zscaler, Deloitte, Kotak, PocketFM), mark the best-fit one Apply and the others Maybe with "apply to one".
 - Akanksha's fintech/payments background (AEPS, BBPS, DMT) is a strong angle for payments, banking, lending and billing roles. Her Spring AI/RAG work helps for "Java + AI" roles.
 - Shreyash's HA, failover, deadlock debugging and Linux work helps for systems, SRE/production engineering and distributed-systems roles.
+- Big companies often post many near-identical listings (Infosys posted about 10 Java roles in one night, many for Hyderabad): mark one or two best-located ones Maybe/Apply and tell the user to apply to just one or two.
+- Emails in postings can be company inboxes (for example Oracle's accommodations address), not recruiters. Say so in the reason. The site already hides accommodation, no-reply, support and privacy inboxes from the "Email recruiter" button.
+- When a job names a recruiter, mention it in the reply so they use "Message recruiter on LinkedIn".
 
-## 8. Ideas discussed but not built yet
+## 8. Open decisions and ideas
 
-1. **Apply queue** on the site: "Start applying" walks through Apply jobs by score; copies the message, opens the job, "Done, next" marks Applied. Used with an autofill extension (Simplify or Lazee), about 1 minute per job.
-2. **Recruiter emails: built (see 4b).** Possible next steps: real Gmail drafts with the CV attached (needs Gmail API sign-in per person), Hirist recruiter names (`recruiterName`) into the email lookup.
-3. **Claude API auto-review** in the GitHub workflow (Claude Haiku, about $1–2/month), API key as a GitHub secret.
-4. **Exact 9 PM runs** with cron-job.org.
-5. Raise the per-tab cap from 25 to 35; tighten Hirist so 4+ year jobs are filtered out.
-6. A permanent "already shown" list, tailored resume PDFs per job, LinkedIn hiring posts as a source.
+### Auto-apply (the users want it; decision pending, they're discussing)
 
-**Decided against:** fully automatic applying (account bans, wrong form answers, low quality), free proxies.
+Options presented on 27 Nov 2026, safest first. Ask which one they chose before building:
+
+1. **One-tap Apply queue (recommended):** "Start applying" walks through Apply-rated jobs by score; each tap copies the message and opens the job, an autofill extension (Simplify or Lazee) fills the form, the user submits and taps "Done, next" (marks Applied, opens the next). About 30–60 seconds per job. No account risk.
+2. **Automatic emails only where a posting lists an email:** send the message + resume from the user's Gmail each night, few per day. Hands-free but covers few jobs.
+3. **Auto-apply bot on the user's own laptop** (needs their logged-in browser, can't run on GitHub): LinkedIn Easy Apply only, Apply-rated jobs only, max 5–10 a day with human-like pauses, skip any job asking a question it can't answer truthfully from saved answers (notice period, CTC, skill years), log everything. Honest risks: LinkedIn may restrict the account; breaks when pages change. Don't automate Naukri (CAPTCHAs, stricter).
+
+Questions they were weighing: how many applications a day they actually want, how much they rely on their LinkedIn profile, how many Apply jobs are LinkedIn Easy Apply, who keeps a laptop running, and whether both pick the same option. If they choose option 3, build it with exactly the limits above and keep the advice honest but respect their choice.
+
+### Referrals (suggested, not built)
+
+A **"Find referrals"** button per Apply job that opens normal LinkedIn searches the user clicks themselves (no scraping, no cost): RKGIT (Raj Kumar Goel Institute of Technology) alumni at that company (both are RKGIT grads), engineers in their role there, and talent-acquisition people there, plus a copied referral request like: "Hi {name}, I saw you're at {company} and also from RKGIT. I'm applying for the {role} role there and have 3 years of {stack} experience. Would you be open to referring me? Happy to share my resume." Other free routes discussed: LinkedIn hiring posts that include emails, their own network, r/developersIndia referral threads and tech groups.
+
+### Other ideas not built
+
+- **Claude API auto-review** in the GitHub workflow (Claude Haiku, about $1–2/month), API key as a GitHub secret.
+- **Exact 9 PM runs** with cron-job.org (GitHub currently starts the night run about 8½ hours late).
+- Raise the per-tab cap from 25 to 35 (every run hits 25); tighten Hirist so jobs starting at 4+ years are dropped.
+- Real Gmail drafts with the CV attached (Gmail API sign-in per person); Hirist recruiter names into outreach.
+- A permanent "already shown" list, tailored resume PDFs per job, LinkedIn hiring posts as a source.
+
+**Decided against / turned off:** email-finder services (Hunter needs a work email, which they shouldn't use for a job search; the Apify Work Email Finder was built but switched off at their request), free proxies.
 
 ## 9. Access and security
 
