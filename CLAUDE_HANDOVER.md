@@ -63,7 +63,7 @@ Use **Run workflow** (Actions → Daily jobs), never **Re-run** on an old run.
 
 ## 6. How to do the daily AI review ("check jobs")
 
-1. Fetch `jobs.json` and `scored.json` (raw links above, or the GitHub API with the user's token).
+1. Fetch `jobs.json` and `scored.json` (raw links above, or `git clone` the public repo).
 2. Unreviewed jobs = jobs whose key `"<tab>:<id>"` is not in `scored.json` → `jobs`. Keys are per tab, because the same job can appear in two tabs with different scores.
 3. Read `profiles.md`. For each unreviewed job decide:
    - `score` (out of 10, one decimal allowed), `verdict` = `Apply` (about 7+), `Maybe` (5–6.5), `Skip` (below 5)
@@ -72,6 +72,7 @@ Use **Run workflow** (Actions → Daily jobs), never **Re-run** on an old run.
    - For **Apply** only: `message` (recruiter/referral message) and `bullets` (3–4 resume points to bring forward)
 4. **Quick mode** (preferred when there are many jobs): full detail for the best jobs, short verdicts for the rest.
 5. Merge into `scored.json`, set `"date"` to the review date, and either push it with the user's token (GitHub contents API) or give the user the file to upload to `jobs/data/`.
+   - **New account (from 30 Nov 2026):** the GitHub API (api.github.com) is blocked in this environment unless GitHub is connected in claude.ai, which it isn't. Clone the public repo, commit, and `git push` over HTTPS with the user's token instead (pass it as an `http.extraHeader` Basic auth header, never in a file). Starting or checking workflow runs needs the API, so the user does that from the Actions tab.
 6. Reply with the best picks per tab (company, role, location, score) plus any useful pattern you noticed. No long lists.
 
 `scored.json` format:
