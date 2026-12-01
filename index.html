@@ -96,6 +96,13 @@ summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:500}
 .kit h3{font-size:12.5px;margin:0 0 6px;color:var(--muted);font-weight:500}
 .kit pre{white-space:pre-wrap;font:inherit;font-size:14px;margin:0 0 10px;line-height:1.55}
 .kit ul{margin:0 0 10px;padding-left:18px;font-size:14px}
+.ref .row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.ref input[type=text],.ref input[type=email],.ref textarea{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px}
+.ref input[type=text]{width:150px}.ref input[type=email]{flex:1;min-width:200px}
+.ref textarea{width:100%;box-sizing:border-box;min-height:220px;line-height:1.5;margin:0 0 10px;resize:vertical}
+.ref input.subj{width:100%;box-sizing:border-box}
+.ref label.chk{font-size:13.5px;display:flex;gap:6px;align-items:center;margin:0 0 10px}
+.ref p.note{font-size:13px;color:var(--muted);margin:0 0 10px}
 .empty{padding:36px 24px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px;text-align:center}
 .empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
 header h1 a{color:inherit;text-decoration:none}
@@ -334,6 +341,69 @@ footer ul{padding-left:18px;margin:6px 0 0}
     return { subject: "Application: " + j.title + " - " + name, body: body };
   }
 
+  // ---- Referral email (LinkedIn jobs) ----
+  var REF_PITCH = {
+    "shreyash-networking": "I'm a Python engineer with nearly 3 years at Benison Technologies building SD-WAN device software on OpenWrt. I delivered our end-to-end IPsec feature on strongSwan (Employee of the Quarter, Q1 2026) and built BGP/BFD over IPsec with FRR, with sub-second failover.",
+    "shreyash-backend": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I built an event-driven asyncio service on Kafka with TLS/mTLS and automatic rollback, plus HA failover services and a runtime config-management service.",
+    "akanksha-java": "I'm a Java backend developer with 3 years on Spring Boot microservices. At Paymonk I built AEPS, BBPS and DMT payment APIs with JWT/RBAC and Redis, and at Harij Softech I build audit-workflow and Spring Batch services for a European client."
+  };
+  var REF_TEAM = { "shreyash-networking": "network engineer", "shreyash-backend": "backend engineer", "akanksha-java": "java developer" };
+  var refs = load("refs");
+  function isLinkedIn(j){ return /linkedin/i.test(j.source||"") || /linkedin\.com/i.test(j.url||""); }
+  function liPeople(q){ return "https://www.linkedin.com/search/results/people/?keywords=" + encodeURIComponent(q); }
+  function refDraft(j, r){
+    var t = tabInfo(j.tab), me = t.full_name || t.person || "";
+    var hi = r.name ? "Hi " + r.name.trim().split(/\s+/)[0] + "," : "Hi,";
+    var rk = r.rkgit ? "I saw that we're both from RKGIT (Raj Kumar Goel Institute of Technology), so I hope you don't mind me reaching out. " : "";
+    var pitch = REF_PITCH[j.tab] || "";
+    var body = hi + "\n\n" + rk + "I'm applying for the " + j.title + " role at " + j.company + " (" + (j.url || j.apply_url || "") + "). " + pitch + "\n\n" +
+      "Would you be open to referring me for this role? " + (t.cv_link ? "My resume: " + t.cv_link + "." : "I've attached my resume.") +
+      " If you're not the right person, a pointer to someone in the team would mean a lot too.\n\nThank you for your time,\n" + me;
+    return { subject: "Referral request: " + j.title + " at " + j.company, body: body };
+  }
+  function refHTML(j){
+    if(!isLinkedIn(j)) return "";
+    var r = refs[j.tab+":"+j.id] || {}, co = j.company || "", d = refDraft(j, r);
+    return '<details class="refd"><summary>Ask for a referral (email)</summary><div class="kit ref">' +
+      '<h3>1. Find someone at '+esc(co||"the company")+' (opens LinkedIn search)</h3><div class="row">' +
+        '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPeople("RKGIT "+co))+'">RKGIT alumni</a>' +
+        '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPeople((REF_TEAM[j.tab]||"engineer")+" "+co))+'">People in the team</a>' +
+        '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPeople("talent acquisition "+co))+'">Recruiters / HR</a></div>' +
+      '<h3>2. Their name and work email</h3><div class="row">' +
+        '<input type="text" data-rf="name" placeholder="First name" value="'+esc(r.name||"")+'">' +
+        '<input type="email" data-rf="email" placeholder="name@company.com" value="'+esc(r.email||"")+'"></div>' +
+      '<label class="chk"><input type="checkbox" data-rf="rkgit"'+(r.rkgit?" checked":"")+'> They\'re from RKGIT (adds a line about it)</label>' +
+      '<h3>3. Check the email, edit if you like</h3>' +
+      '<input type="text" class="subj" data-rf="subject" value="'+esc(d.subject)+'" style="margin:0 0 8px">' +
+      '<textarea data-rf="body">'+esc(d.body)+'</textarea>' +
+      '<div class="row"><button class="btn primary" data-rf-gmail>Open in Gmail</button><button class="btn" data-rf-copy>Copy email</button></div>' +
+      '<p class="note">Gmail opens with everything filled in'+(tabInfo(j.tab).cv_link?"":"; attach your resume PDF before sending")+'. Name, email and the RKGIT tick are saved on this device. Keep it to a few referral emails a day.</p>' +
+      '</div></details>';
+  }
+  function bindRef(li, job){
+    var box = li.querySelector(".ref"); if(!box) return;
+    var key = job.tab+":"+job.id, f = function(n){ return box.querySelector('[data-rf="'+n+'"]'); };
+    var edited = false;
+    f("body").addEventListener("input", function(){ edited = true; });
+    function update(){
+      var r = { name: f("name").value, email: f("email").value.trim(), rkgit: f("rkgit").checked };
+      refs[key] = r; save("refs", refs);
+      if(!edited){ f("body").value = refDraft(job, r).body; }
+    }
+    ["name","email"].forEach(function(n){ f(n).addEventListener("input", update); });
+    f("rkgit").addEventListener("change", update);
+    box.querySelector("[data-rf-gmail]").addEventListener("click", function(){
+      var to = f("email").value.trim();
+      var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) +
+        "&su=" + encodeURIComponent(f("subject").value) + "&body=" + encodeURIComponent(f("body").value);
+      window.open(url, "_blank", "noopener");
+      toast(to ? (tabInfo(job.tab).cv_link ? "Gmail opened with your email ready." : "Gmail opened. Attach your resume PDF, then send.") : "Gmail opened. Add their email in the To field.");
+    });
+    box.querySelector("[data-rf-copy]").addEventListener("click", function(){
+      copy("Subject: " + f("subject").value + "\n\n" + f("body").value).then(function(){ toast("Email copied."); });
+    });
+  }
+
   function jobHTML(j){
     var f = fit(j), ai = aiFor(j) || {};
     var st = (statuses[j.id] && statuses[j.id].value) || "";
@@ -367,7 +437,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
         (j.recruiter_url ? '<button class="btn" data-li>Message recruiter on LinkedIn</button>' : '') +
         (recEmail(j) ? '<button class="btn" data-mail>Email recruiter</button>' : '') +
         '<select class="status" aria-label="Status">'+STATUS_OPTS.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===st?" selected":"")+'>'+o[1]+'</option>'; }).join("")+'</select>' +
-      '</div>' + kit + '</li>';
+      '</div>' + kit + refHTML(j) + '</li>';
   }
 
   function show(){
@@ -477,6 +547,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
 
   function bindJob(li){
     var id = li.dataset.id, job = findJob(id), ai = aiFor(job) || {};
+    bindRef(li, job);
     li.querySelector("[data-apply]").addEventListener("click", function(){
       var go = function(){ window.open(job.apply_url || job.url, "_blank", "noopener"); };
       if(ai.message){ copy(ai.message).then(function(){ toast("Message copied. Paste it in the application."); go(); }); }
