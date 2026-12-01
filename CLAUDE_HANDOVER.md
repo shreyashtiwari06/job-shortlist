@@ -73,6 +73,7 @@ Use **Run workflow** (Actions → Daily jobs), never **Re-run** on an old run.
 4. **Quick mode** (preferred when there are many jobs): full detail for the best jobs, short verdicts for the rest.
 5. Merge into `scored.json`, set `"date"` to the review date, and either push it with the user's token (GitHub contents API) or give the user the file to upload to `jobs/data/`.
    - **New account (from 30 Nov 2026):** the GitHub API (api.github.com) is blocked in this environment unless GitHub is connected in claude.ai, which it isn't. Clone the public repo, commit, and `git push` over HTTPS with the user's token instead (pass it as an `http.extraHeader` Basic auth header, never in a file). Starting or checking workflow runs needs the API, so the user does that from the Actions tab.
+5b. Run `python3 jobs/referral_pitch.py` from the repo root. It adds a `pitch` (intro + the two profile achievements that best match the job) to every LinkedIn job rated Apply or Maybe that doesn't have one yet. The site's "Email someone at the company" box uses it for both the referral email (to an employee) and the recruiter/HR email. Spot-check a few pitches; edit the fact list in that script, not the pitches, if something reads wrong. Facts there must come from `profiles.md` only.
 6. Reply with the best picks per tab (company, role, location, score) plus any useful pattern you noticed. No long lists.
 
 `scored.json` format:
@@ -86,7 +87,8 @@ Use **Run workflow** (Actions → Daily jobs), never **Re-run** on an old run.
       "reason": "One plain sentence.",
       "missing": ["Kubernetes"],
       "message": "Short recruiter/referral message.",
-      "bullets": ["Resume point", "Resume point"]
+      "bullets": ["Resume point", "Resume point"],
+      "pitch": "Job-specific middle paragraph for LinkedIn jobs (added by jobs/referral_pitch.py)."
     }
   }
 }

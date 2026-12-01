@@ -352,32 +352,41 @@ footer ul{padding-left:18px;margin:6px 0 0}
   function isLinkedIn(j){ return /linkedin/i.test(j.source||"") || /linkedin\.com/i.test(j.url||""); }
   function liPeople(q){ return "https://www.linkedin.com/search/results/people/?keywords=" + encodeURIComponent(q); }
   function refDraft(j, r){
-    var t = tabInfo(j.tab), me = t.full_name || t.person || "";
+    var t = tabInfo(j.tab), me = t.full_name || t.person || "", ai = aiFor(j) || {};
     var hi = r.name ? "Hi " + r.name.trim().split(/\s+/)[0] + "," : "Hi,";
     var rk = r.rkgit ? "I saw that we're both from RKGIT (Raj Kumar Goel Institute of Technology), so I hope you don't mind me reaching out. " : "";
-    var pitch = REF_PITCH[j.tab] || "";
-    var body = hi + "\n\n" + rk + "I'm applying for the " + j.title + " role at " + j.company + " (" + (j.url || j.apply_url || "") + "). " + pitch + "\n\n" +
-      "Would you be open to referring me for this role? " + (t.cv_link ? "My resume: " + t.cv_link + "." : "I've attached my resume.") +
-      " If you're not the right person, a pointer to someone in the team would mean a lot too.\n\nThank you for your time,\n" + me;
-    return { subject: "Referral request: " + j.title + " at " + j.company, body: body };
+    var pitch = ai.pitch || REF_PITCH[j.tab] || "";
+    var link = j.url || j.apply_url || "";
+    var cv = t.cv_link ? "My resume: " + t.cv_link + "." : "I've attached my resume.";
+    if(r.to === "recruiter"){
+      return { subject: "Application: " + j.title + " - " + me,
+        body: hi + "\n\n" + rk + "I'm interested in the " + j.title + " role at " + j.company + " (" + link + "). " + pitch + "\n\n" +
+          "Could you consider my profile for this role? " + cv + " I'd be glad to have a quick call whenever it suits you.\n\nThank you for your time,\n" + me };
+    }
+    return { subject: "Referral request: " + j.title + " at " + j.company,
+      body: hi + "\n\n" + rk + "I'm applying for the " + j.title + " role at " + j.company + " (" + link + "). " + pitch + "\n\n" +
+        "Would you be open to referring me for this role? " + cv + " If you're not the right person, a pointer to someone in the team would mean a lot too.\n\nThank you for your time,\n" + me };
   }
   function refHTML(j){
     if(!isLinkedIn(j)) return "";
     var r = refs[j.tab+":"+j.id] || {}, co = j.company || "", d = refDraft(j, r);
-    return '<details class="refd"><summary>Ask for a referral (email)</summary><div class="kit ref">' +
+    return '<details class="refd"><summary>Email someone at the company (referral or recruiter)</summary><div class="kit ref">' +
       '<h3>1. Find someone at '+esc(co||"the company")+' (opens LinkedIn search)</h3><div class="row">' +
         '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPeople("RKGIT "+co))+'">RKGIT alumni</a>' +
         '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPeople((REF_TEAM[j.tab]||"engineer")+" "+co))+'">People in the team</a>' +
         '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPeople("talent acquisition "+co))+'">Recruiters / HR</a></div>' +
-      '<h3>2. Their name and work email</h3><div class="row">' +
+      '<h3>2. Who are you writing to?</h3><div class="row">' +
+        '<label class="chk"><input type="radio" name="to-'+esc(j.tab+j.id)+'" data-rf="to" value="employee"'+(r.to!=="recruiter"?" checked":"")+'> An employee (ask for a referral)</label>' +
+        '<label class="chk"><input type="radio" name="to-'+esc(j.tab+j.id)+'" data-rf="to" value="recruiter"'+(r.to==="recruiter"?" checked":"")+'> A recruiter or HR (ask them to consider you)</label></div>' +
+      '<h3>3. Their name and work email</h3><div class="row">' +
         '<input type="text" data-rf="name" placeholder="First name" value="'+esc(r.name||"")+'">' +
         '<input type="email" data-rf="email" placeholder="name@company.com" value="'+esc(r.email||"")+'"></div>' +
       '<label class="chk"><input type="checkbox" data-rf="rkgit"'+(r.rkgit?" checked":"")+'> They\'re from RKGIT (adds a line about it)</label>' +
-      '<h3>3. Check the email, edit if you like</h3>' +
+      '<h3>4. Check the email, edit if you like</h3>' +
       '<input type="text" class="subj" data-rf="subject" value="'+esc(d.subject)+'" style="margin:0 0 8px">' +
       '<textarea data-rf="body">'+esc(d.body)+'</textarea>' +
       '<div class="row"><button class="btn primary" data-rf-gmail>Open in Gmail</button><button class="btn" data-rf-copy>Copy email</button></div>' +
-      '<p class="note">Gmail opens with everything filled in'+(tabInfo(j.tab).cv_link?"":"; attach your resume PDF before sending")+'. Name, email and the RKGIT tick are saved on this device. Keep it to a few referral emails a day.</p>' +
+      '<p class="note">Gmail opens with everything filled in'+(tabInfo(j.tab).cv_link?"":"; attach your resume PDF before sending")+'. Your choices are saved on this device. Keep it to a few referral emails a day.</p>' +
       '</div></details>';
   }
   function bindRef(li, job){
@@ -386,12 +395,16 @@ footer ul{padding-left:18px;margin:6px 0 0}
     var edited = false;
     f("body").addEventListener("input", function(){ edited = true; });
     function update(){
-      var r = { name: f("name").value, email: f("email").value.trim(), rkgit: f("rkgit").checked };
+      var to = box.querySelector('[data-rf="to"]:checked');
+      var r = { name: f("name").value, email: f("email").value.trim(), rkgit: f("rkgit").checked, to: to ? to.value : "employee" };
       refs[key] = r; save("refs", refs);
-      if(!edited){ f("body").value = refDraft(job, r).body; }
+      var d = refDraft(job, r);
+      if(!edited){ f("body").value = d.body; }
+      f("subject").value = d.subject;
     }
     ["name","email"].forEach(function(n){ f(n).addEventListener("input", update); });
     f("rkgit").addEventListener("change", update);
+    box.querySelectorAll('[data-rf="to"]').forEach(function(x){ x.addEventListener("change", function(){ edited = false; update(); }); });
     box.querySelector("[data-rf-gmail]").addEventListener("click", function(){
       var to = f("email").value.trim();
       var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) +
