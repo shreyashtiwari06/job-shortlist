@@ -1,4 +1,4 @@
-"""Add a job-specific "pitch" to scored.json for LinkedIn jobs rated Apply or Maybe.
+"""Add a job-specific "pitch" to scored.json for jobs rated Apply or Maybe (all sources).
 
 The pitch is the middle paragraph of the referral / recruiter email on the site.
 It only uses facts from jobs/profiles.md: an intro line plus the two achievements
@@ -86,8 +86,6 @@ def main():
     scored = json.load(open("jobs/data/scored.json"))
     n = 0
     for j in jobs["jobs"]:
-        if not re.search(r"linkedin", (j.get("source") or "") + (j.get("url") or ""), re.I):
-            continue
         r = scored["jobs"].get(f"{j['tab']}:{j['id']}")
         if not r or r.get("verdict") not in ("Apply", "Maybe") or (r.get("pitch") and not redo):
             continue

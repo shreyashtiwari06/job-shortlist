@@ -341,7 +341,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
     return { subject: "Application: " + j.title + " - " + name, body: body };
   }
 
-  // ---- Referral email (LinkedIn jobs) ----
+  // ---- Referral / recruiter email (all jobs) ----
   var REF_PITCH = {
     "shreyash-networking": "I'm a Python engineer with nearly 3 years at Benison Technologies building SD-WAN device software on OpenWrt. I delivered our end-to-end IPsec feature on strongSwan (Employee of the Quarter, Q1 2026) and built BGP/BFD over IPsec with FRR, with sub-second failover.",
     "shreyash-backend": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I built an event-driven asyncio service on Kafka with TLS/mTLS and automatic rollback, plus HA failover services and a runtime config-management service.",
@@ -349,7 +349,6 @@ footer ul{padding-left:18px;margin:6px 0 0}
   };
   var REF_TEAM = { "shreyash-networking": "network engineer", "shreyash-backend": "backend engineer", "akanksha-java": "java developer" };
   var refs = load("refs");
-  function isLinkedIn(j){ return /linkedin/i.test(j.source||"") || /linkedin\.com/i.test(j.url||""); }
   function liPeople(q){ return "https://www.linkedin.com/search/results/people/?keywords=" + encodeURIComponent(q); }
   function refDraft(j, r){
     var t = tabInfo(j.tab), me = t.full_name || t.person || "", ai = aiFor(j) || {};
@@ -368,7 +367,6 @@ footer ul{padding-left:18px;margin:6px 0 0}
         "Would you be open to referring me for this role? " + cv + " If you're not the right person, a pointer to someone in the team would mean a lot too.\n\nThank you for your time,\n" + me };
   }
   function refHTML(j){
-    if(!isLinkedIn(j)) return "";
     var r = refs[j.tab+":"+j.id] || {}, co = j.company || "", d = refDraft(j, r);
     return '<details class="refd"><summary>Email someone at the company (referral or recruiter)</summary><div class="kit ref">' +
       '<h3>1. Find someone at '+esc(co||"the company")+' (opens LinkedIn search)</h3><div class="row">' +
