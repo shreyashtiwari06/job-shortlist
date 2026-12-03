@@ -1,13 +1,15 @@
 name: Daily jobs
 
 on:
-  # Main trigger: Vercel Cron calls api/run-jobs.js once a day around 1 PM India time
-  # (07:00 UTC; on Vercel's free plan it fires somewhere between 12:30 and 1:30 PM).
-  # It starts this workflow through workflow_dispatch, which GitHub runs right away.
+  # Main trigger: a daily Claude scheduled task (about 12:30 PM India time) commits
+  # .github/run-request, which starts this workflow right away, then reviews the results.
+  push:
+    branches: [main]
+    paths: [".github/run-request"]
   schedule:
-    # Backup only, in case the Vercel trigger fails. GitHub often starts these hours late.
+    # Backup only, in case the daily task doesn't fire. GitHub often starts these hours late.
     - cron: "47 9 * * *"    # about 3:17 PM India time
-  workflow_dispatch:        # "Run workflow" in the Actions tab (always runs), or the Vercel trigger
+  workflow_dispatch:        # "Run workflow" in the Actions tab (always runs)
     inputs:
       source:
         description: "Who started it (manual or vercel-cron)"
@@ -43,7 +45,7 @@ jobs:
               print('no')
           ")
           AUTO=no
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.source }}" = "vercel-cron" ]; then AUTO=yes; fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.source }}" = "vercel-cron" ]; then AUTO=yes; fi
           if [ "$AUTO" = "yes" ] && [ "$RECENT" = "yes" ]; then
             echo "A search ran at $LAST, less than 18 hours ago; skipping this automatic run (no double Apify charge)."
             echo "skip=true" >> "$GITHUB_OUTPUT"

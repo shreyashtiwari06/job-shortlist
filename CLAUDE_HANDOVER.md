@@ -57,13 +57,13 @@ Both have about **3 years** of experience. Search range is 2–4 years. Full pro
 
 ## 5. Schedule (changed 3 Dec 2026)
 
-GitHub's own schedule was starting runs 7–18+ hours late, so the main trigger is now **Vercel Cron**:
-- `vercel.json` → `crons` calls `api/run-jobs.js` daily at `0 7 * * *` UTC. On Vercel's free plan it fires somewhere between **12:30 and 1:30 PM IST**.
-- `api/run-jobs.js` checks `CRON_SECRET` and calls the GitHub `workflow_dispatch` API with `inputs.source = "vercel-cron"`; dispatched runs start within a minute.
-- Vercel project env vars needed (the user sets them, never in the repo): `GH_DISPATCH_TOKEN` (fine-grained, job-shortlist only, Actions: Read and write) and `CRON_SECRET` (long random string). Redeploy after adding them.
-- The GitHub `schedule` (about 3:17 PM IST) is now only a backup.
-- Guard: **automatic runs** (schedule or vercel-cron) skip if a search ran in the last **18 hours**, so Apify is never charged twice a day. **Manual "Run workflow" always runs.**
-- Check that it fired: Vercel → project → Settings → Cron Jobs (or Logs), and the Actions tab (public page readable at github.com/shreyashtiwari06/job-shortlist/actions).
+GitHub's own schedule was starting runs 7–18+ hours late, so the main trigger is now a **daily Claude scheduled task** (about 12:32 PM IST):
+1. It commits a timestamp to `.github/run-request`. The workflow has a `push` trigger on that path, so the search starts within a minute (pushes made with a personal token do trigger workflows).
+2. It waits for the "Jobs for <date>" commit (usually 15–20 min), then does the AI review (section 6), runs `jobs/referral_pitch.py`, pushes `scored.json`, and sends the user the top picks.
+- The GitHub `schedule` (about 3:17 PM IST) is only a backup.
+- Guard: **automatic runs** (push, schedule) skip if a search ran in the last **18 hours**, so Apify is never charged twice a day. **Manual "Run workflow" always runs.**
+- `api/run-jobs.js` (a Vercel Cron alternative) is in the repo but not switched on: it needs `GH_DISPATCH_TOKEN` and `CRON_SECRET` env vars in Vercel and a `crons` entry in `vercel.json`.
+- Check runs on the public page github.com/shreyashtiwari06/job-shortlist/actions.
 
 Use **Run workflow** (Actions → Daily jobs), never **Re-run** on an old run.
 
