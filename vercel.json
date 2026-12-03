@@ -1,5 +1,8 @@
 {
   "framework": null,
   "buildCommand": "",
-  "installCommand": ""
+  "installCommand": "",
+  "crons": [
+    { "path": "/api/run-jobs", "schedule": "0 7 * * *" }
+  ]
 }

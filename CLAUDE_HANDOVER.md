@@ -55,9 +55,15 @@ Both have about **3 years** of experience. Search range is 2–4 years. Full pro
 - On the site, cards show the recruiter, a **"Message recruiter on LinkedIn"** button (copies the message with the recruiter's first name, opens their profile) and an **"Email recruiter"** button (opens Gmail compose with to, subject "Application: {title} - {full name}" and the message; the user attaches the CV, or set `cv_link` per tab in `config.json` to include a resume link instead).
 - Suggested habit: 5–10 recruiter emails a day at most, from personal Gmail.
 
-## 5. Schedule (and the known delay)
+## 5. Schedule (changed 3 Dec 2026)
 
-Cron is about 8:47 PM IST with a 10:32 PM IST backup. The guard skips a scheduled run if a search ran in the last 3 hours, so Apify is never charged twice. **In practice GitHub starts the night run about 8½ hours late (around 5:10–5:30 AM IST).** Runs succeed; only the timing slips. Option still open: a free external timer (cron-job.org) calling the workflow's dispatch API at 9 PM with a token that can only start this workflow.
+GitHub's own schedule was starting runs 7–18+ hours late, so the main trigger is now **Vercel Cron**:
+- `vercel.json` → `crons` calls `api/run-jobs.js` daily at `0 7 * * *` UTC. On Vercel's free plan it fires somewhere between **12:30 and 1:30 PM IST**.
+- `api/run-jobs.js` checks `CRON_SECRET` and calls the GitHub `workflow_dispatch` API with `inputs.source = "vercel-cron"`; dispatched runs start within a minute.
+- Vercel project env vars needed (the user sets them, never in the repo): `GH_DISPATCH_TOKEN` (fine-grained, job-shortlist only, Actions: Read and write) and `CRON_SECRET` (long random string). Redeploy after adding them.
+- The GitHub `schedule` (about 3:17 PM IST) is now only a backup.
+- Guard: **automatic runs** (schedule or vercel-cron) skip if a search ran in the last **18 hours**, so Apify is never charged twice a day. **Manual "Run workflow" always runs.**
+- Check that it fired: Vercel → project → Settings → Cron Jobs (or Logs), and the Actions tab (public page readable at github.com/shreyashtiwari06/job-shortlist/actions).
 
 Use **Run workflow** (Actions → Daily jobs), never **Re-run** on an old run.
 
@@ -138,7 +144,6 @@ A **"Find referrals"** button per Apply job that opens normal LinkedIn searches 
 ### Other ideas not built
 
 - **Claude API auto-review** in the GitHub workflow (Claude Haiku, about $1–2/month), API key as a GitHub secret.
-- **Exact 9 PM runs** with cron-job.org (GitHub currently starts the night run about 8½ hours late).
 - Raise the per-tab cap from 25 to 35 (every run hits 25); tighten Hirist so jobs starting at 4+ years are dropped.
 - Real Gmail drafts with the CV attached (Gmail API sign-in per person); Hirist recruiter names into outreach.
 - A permanent "already shown" list, tailored resume PDFs per job, LinkedIn hiring posts as a source.

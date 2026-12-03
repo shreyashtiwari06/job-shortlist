@@ -1,12 +1,18 @@
 name: Daily jobs
 
 on:
+  # Main trigger: Vercel Cron calls api/run-jobs.js once a day around 1 PM India time
+  # (07:00 UTC; on Vercel's free plan it fires somewhere between 12:30 and 1:30 PM).
+  # It starts this workflow through workflow_dispatch, which GitHub runs right away.
   schedule:
-    # Night run so the whole day's postings are caught while still fresh.
-    # GitHub can delay or drop scheduled runs, so there is one backup.
-    - cron: "17 15 * * *"   # about 8:47 PM India time
-    - cron: "2 17 * * *"    # about 10:32 PM India time (backup)
-  workflow_dispatch:        # lets you run it any time from the Actions tab
+    # Backup only, in case the Vercel trigger fails. GitHub often starts these hours late.
+    - cron: "47 9 * * *"    # about 3:17 PM India time
+  workflow_dispatch:        # "Run workflow" in the Actions tab (always runs), or the Vercel trigger
+    inputs:
+      source:
+        description: "Who started it (manual or vercel-cron)"
+        required: false
+        default: "manual"
 
 permissions:
   contents: write
@@ -22,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Skip if a search already ran in the last 3 hours
+      - name: Skip automatic runs if a search already ran in the last 18 hours
         id: guard
         run: |
           LAST=$(python3 -c "import json;print(json.load(open('jobs/data/jobs.json')).get('updated_at',''))")
@@ -32,12 +38,14 @@ jobs:
           last = '$LAST'
           try:
               t = datetime.fromisoformat(last)
-              print('yes' if datetime.now(timezone.utc) - t < timedelta(hours=3) else 'no')
+              print('yes' if datetime.now(timezone.utc) - t < timedelta(hours=18) else 'no')
           except ValueError:
               print('no')
           ")
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$RECENT" = "yes" ]; then
-            echo "A search ran at $LAST, less than 3 hours ago; skipping this backup run."
+          AUTO=no
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.source }}" = "vercel-cron" ]; then AUTO=yes; fi
+          if [ "$AUTO" = "yes" ] && [ "$RECENT" = "yes" ]; then
+            echo "A search ran at $LAST, less than 18 hours ago; skipping this automatic run (no double Apify charge)."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
