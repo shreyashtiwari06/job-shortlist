@@ -42,6 +42,21 @@
  ],
  "run_log": [
   {
+   "tab": "akanksha-java-posts",
+   "fetched": 25,
+   "new": 2,
+   "dropped": {
+    "immediate joiners only": 4,
+    "low trust": 1,
+    "needs 5+ years": 4,
+    "internship, fresher or referral-farming post": 8,
+    "job-seeker post": 3,
+    "needs 9+ years": 1,
+    "needs 6+ years": 1
+   },
+   "errors": []
+  },
+  {
    "tab": "shreyash-networking",
    "fetched": 116,
    "new": 25,
@@ -89,6 +104,83 @@
   }
  ],
  "jobs": [
+  {
+   "source": "LinkedIn post",
+   "title": "Java Backend Developer",
+   "company": "VLink Inc",
+   "company_known": true,
+   "location": "Gurugram",
+   "url": "https://www.linkedin.com/posts/ganesh-thik_hiring-java-backend-developer-company-activity-7534866992542183424-P73r",
+   "apply_url": "https://www.linkedin.com/posts/ganesh-thik_hiring-java-backend-developer-company-activity-7534866992542183424-P73r",
+   "posted": "2026-12-05T06:31:22.081Z",
+   "description": "🚨 Hiring: Java Backend Developer\n\n🏢 Company: VLink Inc\n📍 Location: Gurugram\n💼 Experience: 3–5 Years\n\n📄 Requirements:\nBuild scalable, high-performance backend applications using Java 11+, Spring Boot, and Microservices architecture. Required expertise in REST APIs, Spring Cloud, Hibernate, JPA, MySQL, and NoSQL databases. Hands-on experience with localization (multilingual, multi-currency, timezone management), multi-tenant architecture, and distributed systems design is essential.\n\n👉 Apply: ankit.malik@vlinkinfo.com\n\n📌 Post Reference: Pranav Jambare\n\n━━━━━━━━━━━━━━━━━━━━\n🤖 GenAI Jobs – WhatsApp Channel!\n🔹 AI / ML & GenAI openings\n🔹 Cutting-edge tech roles\n👉 Follow: https://lnkd.in/dVGDDEJM",
+   "is_remote": false,
+   "experience_text": "3-5 yrs",
+   "salary": "",
+   "skills": "",
+   "emails": "ankit.malik@vlinkinfo.com",
+   "recruiter_name": "Ganesh Thik",
+   "recruiter_title": "23k+ LinkedIn Followers | Helping Job Seekers | Enovia 3DExperience PLM Quality Enginner | 10+ Yrs | Selenium, JMeter, OWASP ZAP, N8N Automation, ISTQB Certified ®",
+   "recruiter_url": "https://www.linkedin.com/in/ganesh-thik?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAGF48K4BFJcNPfsc3hYfG5uvy2Lerd2b31g",
+   "trust": "High",
+   "trust_notes": [
+    "work email matches the company",
+    "names a specific role, company and details",
+    "shared by a job-sharing page, not the company"
+   ],
+   "work_mode": "",
+   "id": "ff277c7446b4",
+   "tab": "akanksha-java-posts",
+   "first_seen": "2026-12-05",
+   "keyword_score": 100,
+   "matched": [
+    "java",
+    "spring boot",
+    "microservices",
+    "rest",
+    "hibernate",
+    "jpa",
+    "mysql"
+   ]
+  },
+  {
+   "source": "LinkedIn post",
+   "title": "Software Engineer",
+   "company": "JPMorganChase",
+   "company_known": true,
+   "location": "Bengaluru",
+   "url": "https://www.linkedin.com/posts/allauddin-khan-6a4066149_hiring-jpmorganchase-javadeveloper-activity-7534851701942562816-fR8N",
+   "apply_url": "https://www.linkedin.com/posts/allauddin-khan-6a4066149_hiring-jpmorganchase-javadeveloper-activity-7534851701942562816-fR8N",
+   "posted": "2026-12-05T05:30:36.518Z",
+   "description": "🚀 HIRING NOW: JPMorganChase is hiring a Software Engineer III – Java FSD, React, AWS, AI in Bengaluru! Job vacancy for Java Full Stack Developers, Spring Boot / Microservices Engineers, React Developers, Kafka Developers and AWS Cloud Engineers. Apply now 👇\n🏢 Company: JPMorganChase (Corporate Sector)\n📍 Location: Bengaluru (Bangalore), Karnataka, India | Jobs in Bengaluru\n💼 Full-time | Mid-Senior level | Experienced\n🎯 JOB ROLE\nSoftware Engineer III – Java Full Stack (Java FSD, React, AWS, AI): a seasoned member of an agile team designing and delivering trusted, market-leading technology products in a secure, stable and scalable way.\n🛠️ TECH STACK / SKILLS\nJava, Spring ecosystem, Spring Security, microservices architecture, Apache Kafka, Oracle / relational databases, AWS cloud services, cloud-native development, HLD & LLD, CI/CD, application resiliency, security, SDLC, AI-assisted development tools, React / modern front-end frameworks\n✅ RESPONSIBILITIES\n• Design, develop and deliver robust software solutions and perform technical troubleshooting\n• Produce secure, high-quality, production-grade code and maintain algorithms within enterprise systems\n• Create architecture and design artifacts for complex applications\n• Analyse large, diverse data sets and build visualisations and reports that drive continuous improvement\n• Use AI coding assist tools to improve code quality, delivery speed and productivity\n📋 REQUIREMENTS / QUALIFICATIONS\n• Formal training or certification in software engineering with hands-on system design, application development, testing and operational stability\n• Hands-on Java and Spring ecosystem (including Spring Security); strong microservices design expertise\n• Practical experience with messaging frameworks such as Apache Kafka; Oracle or other relational databases\n• Solid AWS cloud services and cloud-native application development experience; HLD/LLD understanding\n• Agile methodologies incl. CI/CD, application resiliency and security\n• Preferred: familiarity with modern front-end technologies and frameworks\n👉 Apply directly: https://lnkd.in/eaHA_xCs\nKnow a Java full stack / Spring Boot developer in Bangalore? Tag them or share 🙌\n#hiring #JPMorganChase #JavaDeveloper #JavaFullStack #SpringBoot #Microservices #ApacheKafka #ReactJS #AWS #CloudNative #FinTech #BangaloreJobs #JobsInBangalore #TechJobs #JobVacancy #ApplyNow",
+   "is_remote": false,
+   "experience_text": "",
+   "salary": "",
+   "skills": "",
+   "emails": "",
+   "recruiter_name": "Allauddin Khan",
+   "recruiter_title": "Founder @UpskillBay · Building practical skill development for career growth",
+   "recruiter_url": "https://www.linkedin.com/in/allauddin-khan-6a4066149?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAACPIIlwBcz2h38d9vWGSlx9PS_b9eOt21mc",
+   "trust": "Medium",
+   "trust_notes": [
+    "names a specific role, company and details"
+   ],
+   "work_mode": "",
+   "id": "ed52e9eec687",
+   "tab": "akanksha-java-posts",
+   "first_seen": "2026-12-05",
+   "keyword_score": 100,
+   "matched": [
+    "java",
+    "spring boot",
+    "microservices",
+    "spring security",
+    "kafka",
+    "fintech",
+    "lld",
+    "aws"
+   ]
+  },
   {
    "source": "Linkedin",
    "title": "Staff Network and IP Engineer",
