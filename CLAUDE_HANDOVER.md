@@ -55,6 +55,13 @@ Both have about **3 years** of experience. Search range is 2–4 years. Full pro
 - On the site, cards show the recruiter, a **"Message recruiter on LinkedIn"** button (copies the message with the recruiter's first name, opens their profile) and an **"Email recruiter"** button (opens Gmail compose with to, subject "Application: {title} - {full name}" and the message; the user attaches the CV, or set `cv_link` per tab in `config.json` to include a resume link instead).
 - Suggested habit: 5–10 recruiter emails a day at most, from personal Gmail.
 
+## 4c. LinkedIn hiring posts (added 5 Dec 2026)
+
+Each tab has a collapsible **"LinkedIn hiring posts: search and email"** box above the job list (`renderPosts()` in `index.html`). Free, no scraping:
+- Buttons open LinkedIn's own post search in the user's logged-in LinkedIn, newest first, past 24 hours or past week (`POST_SEARCHES` per tab; edit the keyword lists there).
+- "Found a good post? Email them": role, company and post link, then the same referral/recruiter email box as job cards (uses the tab's standard pitch).
+- An automatic version (Apify `harvestapi/linkedin-post-search`, about $0.50/month per tab at 10 posts/day) was discussed but not built; it waits on checking each Apify account's spare credit.
+
 ## 5. Schedule (changed 3 Dec 2026)
 
 GitHub's own schedule was starting runs 7–18+ hours late, so the main trigger is now a **daily Claude scheduled task** (about 12:32 PM IST):

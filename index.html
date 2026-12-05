@@ -103,6 +103,15 @@ summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:500}
 .ref input.subj{width:100%;box-sizing:border-box}
 .ref label.chk{font-size:13.5px;display:flex;gap:6px;align-items:center;margin:0 0 10px}
 .ref p.note{font-size:13px;color:var(--muted);margin:0 0 10px}
+.posts{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 16px;padding:0}
+.posts>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style-position:inside}
+.posts .pin{padding:0 16px 14px}
+.posts .row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.posts .seg{display:inline-flex;gap:6px;margin:0 0 10px;font-size:13.5px;align-items:center}
+.posts p.note{font-size:13px;color:var(--muted);margin:0 0 10px}
+.posts h3{font-size:14px;margin:12px 0 8px}
+.posts input[type=text],.posts input[type=email],.posts input[type=url]{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;flex:1;min-width:160px}
+.posts .ref{padding:0}
 .empty{padding:36px 24px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px;text-align:center}
 .empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
 header h1 a{color:inherit;text-decoration:none}
@@ -205,6 +214,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
         <button class="view" data-view="week" aria-pressed="false">This week</button>
         <button class="view" data-view="mine" aria-pressed="false">My applications</button>
       </div>
+      <details class="posts" id="posts"></details>
       <ol class="list" id="list"></ol>
       <footer id="sources"></footer>
     </div>
@@ -415,6 +425,55 @@ footer ul{padding-left:18px;margin:6px 0 0}
     });
   }
 
+  // ---- LinkedIn hiring posts: one-click searches + email from a post ----
+  var POST_SEARCHES = {
+    "akanksha-java": ['"hiring" "java developer" gurugram', '"hiring" "java developer" noida', '"hiring" "java developer" delhi',
+      '"hiring" "spring boot" bangalore', '"hiring" "java backend" remote', '"send your resume" "spring boot"'],
+    "shreyash-backend": ['"hiring" "python developer" gurugram', '"hiring" "python developer" noida', '"hiring" "python developer" bangalore',
+      '"hiring" fastapi', '"hiring" "python backend" remote', '"send your resume" python django'],
+    "shreyash-networking": ['"hiring" "network automation"', '"hiring" sd-wan', '"hiring" "network software engineer"',
+      '"hiring" "python" "network engineer"', '"hiring" vpn ipsec developer', '"hiring" "network developer" bangalore']
+  };
+  var postRange = load("postRange"); if(typeof postRange !== "string") postRange = "past-24h";
+  function liPosts(q){
+    return "https://www.linkedin.com/search/results/content/?keywords=" + encodeURIComponent(q) +
+      "&datePosted=" + encodeURIComponent('"' + postRange + '"') + "&sortBy=" + encodeURIComponent('"date_posted"');
+  }
+  function renderPosts(){
+    var el = document.getElementById("posts"), qs = POST_SEARCHES[state.tab] || [], wasOpen = el.open;
+    var pr = load("postRefs")[state.tab] || {};
+    var btns = qs.map(function(q){ return '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPosts(q))+'">'+esc(q.replace(/"/g,""))+'</a>'; }).join("");
+    el.innerHTML = '<summary>LinkedIn hiring posts: search and email</summary><div class="pin">' +
+      '<p class="note">Many roles are only posted as LinkedIn posts (“We’re hiring… send your CV to…”). These open LinkedIn’s post search with the newest posts first, in your own logged-in LinkedIn.</p>' +
+      '<div class="seg">Show posts from: <label class="chk"><input type="radio" name="prange" value="past-24h"'+(postRange==="past-24h"?" checked":"")+'> past 24 hours</label>' +
+      '<label class="chk"><input type="radio" name="prange" value="past-week"'+(postRange==="past-week"?" checked":"")+'> past week</label></div>' +
+      '<div class="row">'+btns+'</div>' +
+      '<h3>Found a good post? Email them</h3><div class="row">' +
+        '<input type="text" data-pp="title" placeholder="Role, e.g. Java Developer" value="'+esc(pr.title||"")+'">' +
+        '<input type="text" data-pp="company" placeholder="Company" value="'+esc(pr.company||"")+'">' +
+        '<input type="url" data-pp="url" placeholder="Link to the post" value="'+esc(pr.url||"")+'"></div>' +
+      '<div class="ref" data-postref></div></div>';
+    el.open = wasOpen;
+    el.querySelectorAll('input[name=prange]').forEach(function(x){ x.addEventListener("change", function(){ postRange = x.value; save("postRange", postRange); renderPosts(); document.getElementById("posts").open = true; }); });
+    var holder = el.querySelector("[data-postref]");
+    function pseudo(){
+      var v = function(n){ return el.querySelector('[data-pp="'+n+'"]').value.trim(); };
+      return { tab: state.tab, id: "post", title: v("title") || "open", company: v("company") || "your company", url: v("url"), source: "LinkedIn post" };
+    }
+    function savePP(){
+      var all = load("postRefs"); all[state.tab] = { title: el.querySelector('[data-pp="title"]').value, company: el.querySelector('[data-pp="company"]').value, url: el.querySelector('[data-pp="url"]').value };
+      save("postRefs", all);
+    }
+    function build(){
+      var job = pseudo();
+      holder.innerHTML = refHTML(job).replace(/^<details class="refd"><summary>[^<]*<\/summary>/, "").replace(/<\/details>$/, "")
+        .replace(/<h3>1\. Find someone[\s\S]*?<\/div>/, "").replace(/<h3>\d\. /g, "<h3>");
+      bindRef(holder, job);
+    }
+    build();
+    el.querySelectorAll("[data-pp]").forEach(function(x){ x.addEventListener("change", function(){ savePP(); build(); }); });
+  }
+
   function jobHTML(j){
     var f = fit(j), ai = aiFor(j) || {};
     var st = (statuses[j.id] && statuses[j.id].value) || "";
@@ -528,7 +587,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
     renderTabs();
     var items = jobsForView(), list = document.getElementById("list");
     if(!items.length){
-      var msg = state.view==="new" ? ["Nothing new from the latest search.","Check “This week” for earlier jobs, or come back after tonight’s 9 PM search."]
+      var msg = state.view==="new" ? ["Nothing new from the latest search.","Check “This week” for earlier jobs, or come back after the next daily search (around 1 PM)."]
               : state.view==="mine" ? ["No applications tracked here yet.","After you apply, set the job’s status to Applied and it will stay listed here."]
               : ["No jobs in the last 7 days.","The source notes below show what happened on the last run."];
       list.innerHTML = '<li class="empty"><strong>'+msg[0]+'</strong>'+msg[1]+'</li>';
@@ -536,6 +595,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
       list.innerHTML = items.map(jobHTML).join("");
     }
     list.querySelectorAll(".job").forEach(bindJob);
+    renderPosts();
     renderSources();
   }
 
