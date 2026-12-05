@@ -9722,6 +9722,17 @@
       "missing": [
         "No specific role"
       ]
+    },
+    "akanksha-java-posts:ed52e9eec687": {
+      "score": 5.5,
+      "verdict": "Maybe",
+      "reason": "JPMorganChase Software Engineer III in Bengaluru (Java full stack with React, AWS and AI), shared by a training/skills page rather than JPMorgan itself, so confirm it on JPMorgan's careers site first. It's also full stack and SE III is usually above her level.",
+      "missing": [
+        "React",
+        "AWS",
+        "Seniority"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows. I implemented JWT auth and RBAC across a multi-tier user hierarchy, with Redis session caching."
     }
   }
 }
