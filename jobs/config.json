@@ -189,7 +189,10 @@
       "full_name": "Shreyash Tiwari",
       "cv_link": "https://drive.google.com/file/d/1Xz1PYI-1sgtno31OmCnotSscpcnYmuEP/view",
       "apify_token_env": "APIFY_TOKEN_SHREYASH",
-      "posts_token_env": "APIFY_TOKEN_SHREYASH_POSTS",
+      "posts_token_env": [
+        "APIFY_TOKEN_SHREYASH_NET_POSTS",
+        "APIFY_TOKEN_SHREYASH_POSTS"
+      ],
       "max_posts_per_query": 4,
       "post_queries": [
         "hiring network software engineer python",
@@ -200,7 +203,16 @@
         "hiring networking software developer bangalore",
         "hiring network engineer python noida",
         "hiring linux networking developer",
-        "hiring network engineer gurgaon"
+        "hiring network engineer gurgaon",
+        "hiring network engineer bangalore python",
+        "hiring ipsec vpn developer",
+        "hiring network protocol developer",
+        "hiring sd-wan developer bangalore",
+        "my team is hiring network software engineer",
+        "hiring openwrt developer",
+        "hiring wifi software engineer",
+        "hiring network security engineer noida",
+        "hiring network devops engineer python"
       ],
       "post_must_have_any": [
         "network",
@@ -354,7 +366,16 @@
         "hiring python backend developer remote",
         "hiring python developer 2-4 years",
         "my team is hiring python backend",
-        "hiring python developer pune"
+        "hiring python developer pune",
+        "hiring python developer bangalore",
+        "hiring python developer delhi ncr",
+        "hiring python kafka developer",
+        "hiring backend engineer python fastapi bangalore",
+        "hiring sde 2 python",
+        "hiring python developer fintech",
+        "hiring python asyncio developer",
+        "hiring backend python microservices",
+        "share your resume python developer"
       ],
       "post_must_have_any": [
         "python",

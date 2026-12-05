@@ -84,6 +84,7 @@ jobs:
           APIFY_TOKEN_AKANKSHA: ${{ secrets.APIFY_TOKEN_AKANKSHA }}
           APIFY_TOKEN_AKANKSHA_POSTS: ${{ secrets.APIFY_TOKEN_AKANKSHA_POSTS }}
           APIFY_TOKEN_SHREYASH_POSTS: ${{ secrets.APIFY_TOKEN_SHREYASH_POSTS }}
+          APIFY_TOKEN_SHREYASH_NET_POSTS: ${{ secrets.APIFY_TOKEN_SHREYASH_NET_POSTS }}
           ONLY: ${{ steps.guard.outputs.only }}
         run: python jobs/fetch_jobs.py ${ONLY:+--only "$ONLY"}
 
