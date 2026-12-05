@@ -536,6 +536,14 @@ SEEKER_RE = re.compile(r"(open ?to ?work|#opentowork|i(?: am|'m) (?:actively )?(
 ROLE_RE = re.compile(r"(?:hiring|looking for|opening for|openings? for|requirement for|position)[\s:!|–-]*(?:an?\s+|for\s+)?"
                      r"(?:experienced\s+|senior\s+|sr\.?\s+)?((?:[A-Za-z][A-Za-z0-9+#./-]*\s+){0,4}?"
                      r"(?:developer|engineer|sde(?:[- ]?\d)?|programmer)s?)\b", re.I)
+SPAM_RE = re.compile(r"\b(internships?|interns|unpaid|freshers?|backdoor|batch(?: of)? 20\d\d|20\d\d batch|get referred|for referral|"
+                     r"referral (?:link|form)|courses?|bootcamp|training program|placement assistance|registration fee)\b", re.I)
+IMMEDIATE_RE = re.compile(r"immediate joiners? only|only immediate joiners?|immediate joiners?\s*\(mandatory\)|joining:?\s*immediate", re.I)
+COMPANY_TEXT_RE = [
+    re.compile(r"(?i:company|organi[sz]ation|client)\s*[:\-\u2013]\s*\**([A-Z][\w&.'-]*(?:[ \t]+[A-Z][\w&.'-]*){0,3})"),
+    re.compile(r"\b([A-Z][\w&.'-]+(?:[ \t]+[A-Z][\w&.'-]+){0,2})\s+is\s+(?i:urgently\s+|actively\s+)?(?i:hiring)"),
+    re.compile(r"(?i:developers?|engineers?)\s+at\s+([A-Z][\w&.'-]+(?:[ \t]+[A-Z][\w&.'-]+){0,2})"),
+]
 OTHER_CITIES = ["hyderabad", "chennai", "mumbai", "pune", "kolkata", "ahmedabad", "kochi", "jaipur", "chandigarh",
                 "indore", "coimbatore", "trivandrum", "thiruvananthapuram", "mysore", "nagpur", "bhubaneswar", "lucknow"]
 CITY_ALIASES = {"gurugram": ["gurgaon"], "bengaluru": ["bangalore"], "delhi": ["delhi ncr", "ncr", "new delhi"], "noida": ["greater noida"]}
@@ -584,9 +592,15 @@ def post_to_row(it):
     role = re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
     role = role[:1].upper() + role[1:] if role else "Hiring post"
     co = ""
-    cm = re.search(r"(?:\bat\b|@)\s*([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,3})", info or "")
-    if cm:
-        co = cm.group(1).strip(" .,|")
+    for rx in COMPANY_TEXT_RE:  # the company named in the post itself beats the author's headline
+        cm = rx.search(text[:600])
+        if cm and cm.group(1).lower() not in ("we", "our", "the", "hiring", "urgent", "company"):
+            co = cm.group(1).strip(" .,|*")
+            break
+    if not co:
+        cm = re.search(r"(?:\bat\b|@)\s*([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,3})", info or "")
+        if cm:
+            co = cm.group(1).strip(" .,|")
     if not co and clean(a.get("type")).lower() == "company":
         co = name
     posted = it.get("postedAt") or {}
@@ -608,6 +622,10 @@ def score_post(job, tab, base):
         return 0, [], "not a hiring post"
     if SEEKER_RE.search(text):
         return 0, [], "job-seeker post"
+    if SPAM_RE.search(text):
+        return 0, [], "internship, fresher or referral-farming post"
+    if IMMEDIATE_RE.search(text):
+        return 0, [], "immediate joiners only"
     if not any(contains(text, w) for w in tab.get("post_must_have_any", [])):
         return 0, [], "off-target stack"
     for w in base["avoid_in_title"]:
@@ -734,7 +752,10 @@ def main():
         for job in rows:
             jid = job_id(job["url"], job["title"], job["company"])
             fp = fingerprint(job["title"], job["company"])
-            if (tab["id"], jid) in known_ids or (tab["id"], fp) in known_fp:
+            fps = [fp]
+            if is_posts:  # reposts of the same text, or the same role at the same company, count as one
+                fps.append("post:" + hashlib.sha1(re.sub(r"\W+", "", job["description"].lower())[:300].encode()).hexdigest()[:16])
+            if (tab["id"], jid) in known_ids or any((tab["id"], f) in known_fp for f in fps):
                 continue
             if is_posts:
                 score, matched, reason = score_post(job, tab, base)
@@ -746,7 +767,7 @@ def main():
                 dropped[reason] = dropped.get(reason, 0) + 1
                 continue
             known_ids.add((tab["id"], jid))
-            known_fp.add((tab["id"], fp))
+            known_fp.update((tab["id"], f) for f in fps)
             job.pop("exp_min", None)
             job.pop("exp_max", None)
             job.update({
