@@ -428,7 +428,7 @@
       "cv_link": "",
       "apify_token_env": "APIFY_TOKEN_AKANKSHA",
       "posts_token_env": "APIFY_TOKEN_AKANKSHA_POSTS",
-      "max_posts_per_query": 5,
+      "max_posts_per_query": 4,
       "post_queries": [
         "hiring java developer gurugram",
         "hiring java developer noida",
@@ -436,12 +436,18 @@
         "hiring java developer bangalore",
         "hiring spring boot developer bangalore",
         "hiring spring boot developer gurgaon",
+        "hiring spring boot developer noida",
         "hiring java backend developer remote",
         "java microservices developer hiring 3 years",
         "hiring java developer 2-4 years experience",
-        "spring boot microservices opening noida",
         "java backend engineer opening bengaluru",
-        "share your resume java spring boot"
+        "share your resume java spring boot",
+        "my team is hiring java backend",
+        "hiring sde 2 java",
+        "hiring backend engineer java kafka",
+        "hiring java developer fintech",
+        "software engineer java spring boot hiring bangalore",
+        "spring boot microservices opening noida"
       ],
       "post_must_have_any": [
         "java",
