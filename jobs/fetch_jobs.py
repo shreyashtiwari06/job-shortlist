@@ -561,16 +561,21 @@ BAIT_RE = re.compile(r"(comment\s*[\"'“]?\s*interested|like\s*(?:,|and|&)\s*(?
 RESHARE_RE = re.compile(r"(i am not a recruiter|i'?m not a recruiter|i share job|join (?:my|our) whats\s?app (?:jobs? )?channel|"
                         r"whats\s?app (?:jobs? )?channel|#jobnewspost|career alert)", re.I)
 ROUNDUP_RE = re.compile(r"(here are \d+ |opportunity id|talent radar|job round-?up|\bpart \d of \d\b|"
-                        r"\d+ (?:\w+ ){0,2}(?:opportunities|openings|roles|jobs) at (?:startups|top|various|leading))", re.I)
+                        r"\d+ (?:\w+ ){0,2}(?:opportunities|openings|roles|jobs) at (?:startups|top|various|leading)|"
+                        r"multiple clients|on behalf of (?:our )?(?:multiple|various) clients|this week'?s (?:exciting )?opportunities)", re.I)
 PROMO_RE = re.compile(r"(recruitment strategy|looking to strengthen your (?:\w+ )?team|we help (?:businesses|companies|employers)|"
                       r"hire with us|staffing solutions for|what does this mean for employers)", re.I)
 FOREIGN_RE = re.compile(r"\b(europe|germany|belgium|united kingdom|london|hungary|budapest|netherlands|france|poland|warsaw|"
-                        r"usa|united states|canada|dubai|uae|singapore|australia)\b", re.I)
+                        r"usa|united states|canada|dubai|uae|singapore|australia|uk|u\.k\.|england|scotland|ir35|hertfordshire|stevenage|"
+                        r"manchester|birmingham|ireland|dublin)\b|\u00a3\s?\d", re.I)
+NONTECH_RE = re.compile(r"hiring\W+(?:[\w-]+\W+){0,3}?(?:recruiters?|talent acquisition|hr (?:executive|associate|generalist)|"
+                        r"sales|bdm|business development|marketing|telecallers?)\b", re.I)
 AGGREGATOR_RE = re.compile(r"(helping job ?seekers|job (?:updates|alerts|openings daily)|jobs? for you|hiring updates|daily jobs|"
                            r"career (?:coach|guidance)|placement|job ?seekers|\bfollowers\b|job posts?|career alert|recruitment updates|"
                            r"job ?news|across multiple industries)", re.I)
 MEGA_RE = re.compile(r"(mega(?: \w+)? (?:hiring|drive)|bulk hiring|multiple (?:roles|positions|openings)|various (?:roles|positions)|"
-                     r"across (?:all )?(?:teams|domains|technologies)|walk-?in drive|hiring for (?:all|multiple) )", re.I)
+                     r"across (?:all )?(?:teams|domains|technologies)|walk-?in drive|hiring for (?:all|multiple) |"
+                     r"(?:looking for|hiring:?) \d{2,} )", re.I)
 ATS_RE = re.compile(r"(https?://\S*(?:careers|/jobs?/|greenhouse\.io|lever\.co|workday|myworkdayjobs|smartrecruiters|"
                     r"zohorecruit|naukri\.com/job|linkedin\.com/jobs)\S*)", re.I)
 PHONE_RE = re.compile(r"(?:\+91[\s-]?)?\b[6-9]\d{9}\b|whats\s?app|wa\.me/", re.I)
@@ -723,9 +728,12 @@ def score_post(job, tab, base):
         return 0, [], "agency advert, not an opening"
     if not any(contains(text, w) for w in tab.get("post_must_have_any", [])):
         return 0, [], "off-target stack"
+    head = re.sub(r"[-\u2013]", " ", text[:160])  # the post's headline usually names the role
     for w in base["avoid_in_title"]:
-        if contains(job["title"].lower(), w):
+        if contains(job["title"].lower(), w) or contains(head, w.replace("-", " ")):
             return 0, [], f"role has '{w.strip()}'"
+    if NONTECH_RE.search(text[:200]):
+        return 0, [], "not an engineering role"
 
     lo, hi = parse_experience(job["description"][:2500])
     exp = base["experience"]
@@ -739,6 +747,10 @@ def score_post(job, tab, base):
     targets = []
     for c in base["cities"]:
         targets += [c.lower()] + CITY_ALIASES.get(c.lower(), [])
+    if FOREIGN_RE.search(text):
+        found_in = [c for c in base["cities"] if any(contains(text, t) for t in [c.lower()] + CITY_ALIASES.get(c.lower(), []))]
+        if not found_in and not re.search(r"\bindia\b", text):
+            return 0, [], "outside India"
     found = [c for c in base["cities"] if any(contains(text, t) for t in [c.lower()] + CITY_ALIASES.get(c.lower(), []))]
     remote = job["is_remote"] or "pan india" in text
     if found:

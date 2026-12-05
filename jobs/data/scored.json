@@ -9751,6 +9751,41 @@
         "Design patterns and generics refactor cut technical debt 70%"
       ],
       "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%."
+    },
+    "shreyash-networking-posts:2110186c44fd": {
+      "score": 5.0,
+      "verdict": "Maybe",
+      "reason": "Embedded Linux developer in Bangalore (3-12 years) via an IT staffing recruiter, for NXP i.MX boards. Your Linux, OpenWrt device work and TCP/IP networking fit, but the core of the role is C, BSP and device-tree work, which you haven't done. Worth an email only if you want to move toward embedded.",
+      "missing": [
+        "Strong C",
+        "BSP / device tree / U-Boot",
+        "Yocto or Buildroot",
+        "Linux drivers"
+      ],
+      "message": "Hi Jyoti, I'm Shreyash, a Python engineer with nearly 3 years at Benison Technologies building SD-WAN device software on OpenWrt (embedded Linux). I've brought up 15+ hardware models on our device agent and worked on IPsec, BGP/BFD with FRR, VLANs and multi-WAN failover at the Linux networking layer. I'd like to be considered for the Embedded Linux Developer role in Bangalore. Could you share which company it's for?",
+      "bullets": [
+        "Brought up 15+ hardware models on the OpenWrt device agent",
+        "Linux networking: IPsec on strongSwan, BGP/BFD with FRR, VLANs, bonding, QoS, 4G/5G",
+        "Tracked down a restart deadlock between two services and cut recovery from over a minute to a few seconds"
+      ],
+      "pitch": "I'm a Python engineer with nearly 3 years at Benison Technologies building SD-WAN device software on OpenWrt. I designed a Python Hardware Abstraction Layer with modular handlers, threading and caching, used across 20+ hardware models. I tracked down a restart deadlock between two services and cut recovery from over a minute to a few seconds."
+    },
+    "shreyash-backend-posts:313efd4c4fdb": {
+      "score": 5.5,
+      "verdict": "Maybe",
+      "reason": "Python + FastAPI backend role through a Career Venture recruiter, permanent, Noida/Gurugram/Bangalore/Pune or remote, 3+ years, notice up to 30 days. Stack fits your Python and API work, but the client isn't named and pay is capped at 10 LPA, so check that before spending time.",
+      "missing": [
+        "NoSQL (DocumentDB)",
+        "Azure AD / Okta auth",
+        "Salary cap 10 LPA"
+      ],
+      "message": "Hi Gurudatta, I'm Shreyash, a Python engineer with nearly 3 years at Benison Technologies. I build Python services on Linux with asyncio, REST APIs and SQL, and I've shipped device-side features end to end, including IPsec on strongSwan (Employee of the Quarter, Q1 2026). I'd like to apply for the Backend Developer (Python) role. Could you share the client name and the budget range?",
+      "bullets": [
+        "Event-driven Python asyncio service using Kafka to stream security alerts to the cloud, with TLS/mTLS, automatic rollback and data-center failover",
+        "Cut a service-restart deadlock's recovery from over a minute to a few seconds",
+        "Shipped an end-to-end IPsec feature (Employee of the Quarter, Q1 2026)"
+      ],
+      "pitch": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I've delivered end to end across web UI, backend APIs and device services, with 100+ features shipped and 275+ bugs fixed. I built an event-driven asyncio service on Kafka that streams security alerts to the cloud, with TLS/mTLS and automatic rollback. I'm also building a FastAPI + PostgreSQL project to strengthen that side."
     }
   }
 }

@@ -62,7 +62,7 @@
   {
    "tab": "shreyash-networking-posts",
    "fetched": 36,
-   "new": 5,
+   "new": 1,
    "dropped": {
     "needs 5+ years": 10,
     "low trust": 4,
@@ -79,7 +79,7 @@
   {
    "tab": "shreyash-backend-posts",
    "fetched": 33,
-   "new": 3,
+   "new": 1,
    "dropped": {
     "internship, fresher or referral-farming post": 5,
     "other city": 1,
@@ -162,7 +162,7 @@
   {
    "source": "LinkedIn post",
    "title": "Embedded Linux Developer",
-   "company": "Jyoti Pandilwar",
+   "company": "Inspity IT Solutions (client not named)",
    "company_known": false,
    "location": "Bengaluru",
    "url": "https://www.linkedin.com/posts/jyoti-pandilwar-87b943310_were-hiring-embedded-linux-developer-activity-7534632626171764737-rFJQ",
@@ -195,136 +195,8 @@
   },
   {
    "source": "LinkedIn post",
-   "title": "Hiring post",
-   "company": "Sweety Kumari",
-   "company_known": false,
-   "location": "Gurugram",
-   "url": "https://www.linkedin.com/posts/sweety-kumari-61aa75314_hiring-ibu-ukrecruiter-activity-7534894552743198720-DpyV",
-   "apply_url": "https://www.linkedin.com/posts/sweety-kumari-61aa75314_hiring-ibu-ukrecruiter-activity-7534894552743198720-DpyV",
-   "posted": "2026-12-05T08:20:52.945Z",
-   "description": "🚀 WE’RE HIRING | UK IT Recruiter\n\n✨ Join IBU | Gurgaon\n\nAre you an experienced UK IT Recruiter with a passion for talent acquisition and a strong understanding of the UK technology hiring market? Here’s an exciting opportunity to join IBU Consulting and work with dynamic recruitment teams!\n\n📍 Location: Gurgaon, Haryana\n🏢 Work Mode: Work From Office\n💼 Employment Type: Full-Time\n🎯 Experience: 2–5 Years\n🔍 Key Responsibilities\nManage end-to-end IT recruitment for clients across the UK market.\nSource, screen, and shortlist qualified IT professionals through job portals, LinkedIn, referrals, and other recruitment channels.\n\nHandle requirements for various IT roles, including Software Developers, Java Developers, Python Developers, Cloud Engineers, DevOps Engineers, and other technology positions.\nConduct initial screening and assess candidates based on technical skills, experience, and communication.\n\nCoordinate interviews between candidates and hiring managers.\nMaintain strong candidate relationships and ensure a positive recruitment experience.\nNegotiate salary packages, manage offers, and follow up until successful onboarding.\nAchieve recruitment targets and ensure timely closure of open positions.\n\n🌟 What We’re Looking For\n✅ 3–5 years of hands-on experience in IT Recruitment.\n✅ Strong experience in UK IT recruitment is mandatory.\n✅ Good understanding of the UK IT job market and hiring practices.\n✅ Experience sourcing candidates through LinkedIn, job portals, and databases.\n✅ Knowledge of UK IT technologies, job roles, and skill requirements.\n✅ Excellent communication, negotiation, and coordination skills.\n✅ Ability to manage multiple requirements and work in a target-driven environment.\n✅ Strong candidate management and stakeholder management skills.\n\n💼 Why Join IBU?\n✨ Opportunity to work on exciting UK recruitment mandates.\n✨ Collaborative and growth-oriented work environment.\n✨ Exposure to international recruitment and global talent markets.\n✨ Opportunities for professional growth and career development.\n\n📩 Interested in this opportunity?\nShare your updated resume at **sweety.kumari@ibugroup.co.uk** or connect with me via LinkedIn DM.\n\n🤝 Know someone who would be a great fit? Tag them or share this opportunity with your network!\n\nLet's connect great talent with great opportunities!\n#Hiring #IBU #UKRecruiter #UKITRecruiter #ITRecruitment #UKITJobs #TalentAcquisition #RecruitmentJobs #GurgaonJobs #HRJobs #ITHiring #RecruitmentConsultant",
-   "is_remote": false,
-   "experience_text": "2-5 yrs",
-   "salary": "",
-   "skills": "",
-   "emails": "sweety.kumari@ibugroup.co.uk",
-   "recruiter_name": "Sweety Kumari",
-   "recruiter_title": "HR Associate| Aspiring HR Professional| Recruitment & Employee Engagement",
-   "recruiter_url": "https://www.linkedin.com/in/sweety-kumari-61aa75314?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAE_kVDYBN74N0E3twy11-CrmbUNQ011jcM0",
-   "trust": "Medium",
-   "trust_notes": [
-    "work email given"
-   ],
-   "work_mode": "Office",
-   "id": "7352f28e9f5c",
-   "tab": "shreyash-networking-posts",
-   "first_seen": "2026-12-05",
-   "keyword_score": 41,
-   "matched": [
-    "python"
-   ]
-  },
-  {
-   "source": "LinkedIn post",
-   "title": "IP Infrastructure Engineer",
-   "company": "Stevenage jobs, Hertfordshire",
-   "company_known": true,
-   "location": "",
-   "url": "https://www.linkedin.com/posts/stevenage-jobs-hertfordshire_httpsjobsrminecomjobgbip-infrastructure-engineer-activity-7534889339311464451-RRvt",
-   "apply_url": "https://www.linkedin.com/posts/stevenage-jobs-hertfordshire_httpsjobsrminecomjobgbip-infrastructure-engineer-activity-7534889339311464451-RRvt",
-   "posted": "2026-12-05T08:00:09.966Z",
-   "description": "#hiring IP Infrastructure Engineer\n\nApply here: https://lnkd.in/giwsgrrq\n\nMERITUS are recruiting for an IP Infrastructure Engineer to join our client within the defence and aerospace sector on an initial 3-month contract from their site in Stevenage. The role sits within an R&D project and requires candidates to complete BPSS+ clearance before starting.IP INFRASTRUCTURE ENGINEER - INSIDE IR35 - 65 PER HOUR UMBRELLA - STEVENAGE - 3 MONTHS - HYBRID WORKING - BPSS+ CLEARANCE - SD-WAN - CCNA - VIRTUAL INTERVIEW - SECTOR: DEFENCE & AEROSPACEThis position operates 37 hours per week across 4.5 days, with working hours between 07:00 and 19:00 at business discretion. Candidates will be required onsite in Stevenage a minimum of 3 days per week, with the remainder available remotely. No travel is required. As an IP Infrastructure Engineer, you will support the development of a complex R&D programme, providing specialist infrastructure expertise across virtualised environments, networking and supporting services. The position has a particular focus on Software Defined Wide Area Network",
-   "is_remote": false,
-   "experience_text": "",
-   "salary": "",
-   "skills": "",
-   "emails": "",
-   "recruiter_name": "Stevenage jobs, Hertfordshire",
-   "recruiter_title": "486 followers",
-   "recruiter_url": "https://www.linkedin.com/showcase/stevenage-jobs-hertfordshire/posts",
-   "trust": "Medium",
-   "trust_notes": [
-    "posted by the company or someone who works there",
-    "shared by a job-sharing page, not the company"
-   ],
-   "work_mode": "Hybrid",
-   "id": "d3f9cc92a389",
-   "tab": "shreyash-networking-posts",
-   "first_seen": "2026-12-05",
-   "keyword_score": 38,
-   "matched": [
-    "sd-wan"
-   ]
-  },
-  {
-   "source": "LinkedIn post",
-   "title": "Computer Vision Engineer",
-   "company": "Data Science jobs in the UK",
-   "company_known": true,
-   "location": "Remote",
-   "url": "https://www.linkedin.com/posts/data-science-jobs-in-uk_httpsjobsrminecomjobgbsenior-computer-vision-engineer-deep-learning-activity-7534903260026134528-Idlf",
-   "apply_url": "https://www.linkedin.com/posts/data-science-jobs-in-uk_httpsjobsrminecomjobgbsenior-computer-vision-engineer-deep-learning-activity-7534903260026134528-Idlf",
-   "posted": "2026-12-05T08:55:28.923Z",
-   "description": "#hiring Senior Computer Vision Engineer - Deep Learning\n\nApply here: https://lnkd.in/g7UUF4pK\n\nSenior Computer Vision Engineer - Deep Learning Salary: 70,000 to 95,000 Location: West London Working arrangement: Predominantly office and customer-site based, with some remote working available Employment: Permanent, full-time. Contract opportunities may also be considered. MFK Recruitment is recruiting a Senior Computer Vision Engineer for an innovative UK technology company working at the forefront of computer vision, perception and autonomy. The company develops advanced Artificial Intelligence and Machine Learning technology for defence, security and other demanding real-world environments. Its work combines machine vision, deep learning and neuroscience-inspired approaches to create AI systems that are accurate, robust and reliable. MFK Recruitment has successfully recruited four Engineers to this company over the past five years, and all four are still with the business. This speaks volumes about the culture, technical challenges and long-term opportunities available. Senior Computer Vision Engineer role You will design, develop and deploy production-grade computer vision systems using modern deep learning techniques, with a particular focus on Convolutional Neural Networks and Vision Transformers. This is a hands-on engineering role for someone comfortable working across research, software development and real-world deployment. You will help translate recent AI research into reliable products used within demanding defence and security environments. The position is predominantly office and customer-site based in West London, although some remote working will be available. Senior Computer Vision Engineer responsibilities  Design, develop and optimise computer vision models using CNNs, Vision Transformers and related deep learning architectures. Develop customised neural networks, training strategies, loss functions and evaluation metrics. Implement and adapt techniques from recent AI and computer vision research. Build scalable training, validation, evaluation and inference pipelines. Optimise models for accuracy, robustness, latency and deployment across cloud and edge platforms. Translate research outputs into maintainable, production-quality software. Collaborate with Software Engineers, Researchers, Technical Leaders and customers. Contribute to architecture decisions, testing and CI/CD practices. Support the deployment of computer vision systems into customer environments.  Essential experience  Strong commercial experience developing deep learning solutions for computer vision. Excellent Python development skills. Commercial experience using PyTorch. TensorFlow experience will also be considered. Strong knowledge of CNNs and modern computer vision techniques. Experience designing, modifying or adapting neural network architectures. Experience with model training, validation, hyp",
-   "is_remote": true,
-   "experience_text": "",
-   "salary": "",
-   "skills": "",
-   "emails": "",
-   "recruiter_name": "Data Science jobs in the UK",
-   "recruiter_title": "4,377 followers",
-   "recruiter_url": "https://www.linkedin.com/showcase/data-science-jobs-in-uk/posts",
-   "trust": "Medium",
-   "trust_notes": [
-    "posted by the company or someone who works there",
-    "names a specific role, company and details",
-    "shared by a job-sharing page, not the company"
-   ],
-   "work_mode": "Remote",
-   "id": "987132791452",
-   "tab": "shreyash-networking-posts",
-   "first_seen": "2026-12-05",
-   "keyword_score": 36,
-   "matched": [
-    "python"
-   ]
-  },
-  {
-   "source": "LinkedIn post",
-   "title": "Hiring post",
-   "company": "Joan Technologies",
-   "company_known": true,
-   "location": "Noida, Bengaluru, Pune",
-   "url": "https://www.linkedin.com/posts/joantechnologies_careers-hiring-technologyjobs-activity-7534584399888236544-UTXb",
-   "apply_url": "https://www.linkedin.com/posts/joantechnologies_careers-hiring-technologyjobs-activity-7534584399888236544-UTXb",
-   "posted": "2026-12-04T11:48:26.742Z",
-   "description": "🚀 New opportunities. New challenges. Your next career move?\n\nIt's been a busy week again at Joan Technologies, with some great new roles we're recruiting for on behalf of multiple clients across India. \n\nFrom AI and software engineering to infrastructure, testing, networking, and marketing, some of this weeks exciting opportunities include :\n\n📍 Bangalore, India\n✅ AI-DLC Transformation Engineer\n✅ Agentic AI Manager\n✅ AI Test Engineer\n✅ Senior DevOps & Deployment Automation Engineer\n✅ PCB Design and Development Engineer\n✅ Senior Software Developer (C#, C++, Rust)\n✅ Sr. Wi-Fi Software Engineer\n✅ Wi-Fi Software Engineer\n✅ Senior PostgreSQL Database Performance & Architecture Engineer\n\n📍 Hyderabad, India\n✅ Process Consultant (International Chat Support)\n✅ Salesforce Engineer\n\n📍 Bangalore / Hyderabad, India\n✅ V&V Engineer\n\n📍 Pune, India\n✅ Network Access Control (NAC) Engineer – L2 / L2.5\n\n📍 Ahmedabad / Noida, India\n✅ Content Marketing Communication Lead\n\n📍 Bangalore / Chennai, India\n✅ Java Fullstack Developer\n\nTo view full details of these opportunities and more, including role requirements and how to apply, visit the Joan Technologies Careers page.\n👉 https://lnkd.in/eiKFCSZG\n\nAlternatively, connect with members of our team – we'd be delighted to help.\nJawahar Jayaraj, Janvi Dadlani, Sowmya Chandrashekar, Ujjal Phukan, Mel Joan, Kulvinder Reyatt, Janet Jose, Karthick Pazhanisamy, Gareth Scragg\n\nWe're always adding new opportunities, so keep an eye out for our regular updates. And if you don't see the right opportunity today, register your CV and join our growing talent community.\n\n#Careers #Hiring #TechnologyJobs #ITJobs #Talent",
-   "is_remote": false,
-   "experience_text": "",
-   "salary": "",
-   "skills": "",
-   "emails": "",
-   "recruiter_name": "Joan Technologies",
-   "recruiter_title": "818 followers",
-   "recruiter_url": "https://www.linkedin.com/company/joantechnologies/posts",
-   "trust": "Medium",
-   "trust_notes": [
-    "posted by the company or someone who works there",
-    "shared by a job-sharing page, not the company"
-   ],
-   "work_mode": "",
-   "id": "fa209e3fe00f",
-   "tab": "shreyash-networking-posts",
-   "first_seen": "2026-12-05",
-   "keyword_score": 30,
-   "matched": [
-    "automation"
-   ]
-  },
-  {
-   "source": "LinkedIn post",
-   "title": "Hiring post",
-   "company": "Gurudatta Kavale",
+   "title": "Backend Developer (Python)",
+   "company": "Career Venture (client not named)",
    "company_known": false,
    "location": "Noida, Gurugram, Bengaluru, Pune",
    "url": "https://www.linkedin.com/posts/gurudatta-kavale-54a426b3_hiring-alert-backend-developerpython-activity-7534877923644739584-XPYk",
@@ -354,78 +226,6 @@
     "rest",
     "api",
     "pytest"
-   ]
-  },
-  {
-   "source": "LinkedIn post",
-   "title": "Hiring post",
-   "company": "QuickHyre AI",
-   "company_known": true,
-   "location": "Remote",
-   "url": "https://www.linkedin.com/posts/dhanraj-shinemaven_were-hiring-50-full-stack-developers-activity-7534895474672107522-rnYl",
-   "apply_url": "https://www.linkedin.com/posts/dhanraj-shinemaven_were-hiring-50-full-stack-developers-activity-7534895474672107522-rnYl",
-   "posted": "2026-12-05T08:24:32.750Z",
-   "description": "We're Hiring: 50 Full Stack Developers – AI & Agentic Applications\nWe are looking for 50 Full Stack Developers for a remote, contract-based opportunity.\nExperience: 2–5 Years\nWork Mode: 100% Remote\nEmployment Type: Contract\nNotice Period: Immediate to 30 Days\nWhat we're looking for:\nStrong understanding of frontend and backend development.\nExperience with React/Angular, JavaScript/TypeScript, Python, FastAPI/Django/Node.js.\nKnowledge of REST APIs, databases, and application integrations.\nUnderstanding of software design patterns, clean code, and scalable architecture.\nInterest or experience in Generative AI, LLMs, and AI Agent development.\nResearch-oriented mindset with an ability to experiment, build POCs, and explore emerging technologies.\nAbility to turn technical ideas and research into practical working solutions.\nApplication Deadline: 24 Hours\nThis hiring opportunity will remain open for only 24 hours from the time this post goes live. Applications submitted after the deadline will not be accepted. Interested candidates are advised to apply as early as possible.\nApply here:\nhttps://lnkd.in/dbG-Tp6k\nReferrals are welcome. Please share this opportunity with relevant developers in your network.",
-   "is_remote": true,
-   "experience_text": "2-5 yrs",
-   "salary": "",
-   "skills": "",
-   "emails": "",
-   "recruiter_name": "Dhanraj G",
-   "recruiter_title": "Co-Founder & CTO @ QuickHyre AI | Building AI infrastructure for hiring | Ex-Amazon",
-   "recruiter_url": "https://www.linkedin.com/in/dhanraj-shinemaven?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAACaT9UgB31zCbSgE5EFsdZwX0pnB0wqBIJE",
-   "trust": "Medium",
-   "trust_notes": [
-    "posted by the company or someone who works there"
-   ],
-   "work_mode": "Remote",
-   "id": "a8a672e057ce",
-   "tab": "shreyash-backend-posts",
-   "first_seen": "2026-12-05",
-   "keyword_score": 74,
-   "matched": [
-    "python",
-    "fastapi",
-    "rest",
-    "design patterns",
-    "django"
-   ]
-  },
-  {
-   "source": "LinkedIn post",
-   "title": "DEVELOPER",
-   "company": "ShriKrishiv HR",
-   "company_known": true,
-   "location": "Pune",
-   "url": "https://www.linkedin.com/posts/shrikrishiv-hr_rubyonrails-pythondeveloper-agenticai-activity-7534823871460458497--F59",
-   "apply_url": "https://www.linkedin.com/posts/shrikrishiv-hr_rubyonrails-pythondeveloper-agenticai-activity-7534823871460458497--F59",
-   "posted": "2026-12-05T03:40:01.214Z",
-   "description": "🚀 **HIRING | SENIOR DEVELOPER (RUBY ON RAILS • PYTHON • AGENTIC AI)**\n\nA B2B • Service • Seed-stage company is looking for a skilled full-stack backend developer!\n\n📍 **Pune** | **2–4 Years** | **Hybrid – 2 Days in Office**\n\n**Does this sound like you?**\n\n→ 2+ years of hands-on experience building production applications using both Ruby on Rails and Python \n→ Python web development experience with Django, FastAPI, or Flask \n→ Strong understanding of REST APIs, Pydantic, and OpenAPI documentation \n→ Practical experience with LLMs, RAG, and vector databases \n→ Hands-on exposure to LangChain, LangGraph, or CrewAI for building AI agents \n\n🔥 **Shortlisting is ACTIVE – Apply Now!**\n\n🔗 https://lnkd.in/gJZexyce\n\nKnow someone who fits? Tag them, share this opportunity, or refer a suitable developer!\n\n#RubyOnRails #PythonDeveloper #AgenticAI #LLM #LangChain #LangGraph #SoftwareEngineering #AIJobs #PuneJobs #HiringNow #TalentXO",
-   "is_remote": false,
-   "experience_text": "2-4 yrs",
-   "salary": "",
-   "skills": "",
-   "emails": "",
-   "recruiter_name": "ShriKrishiv HR",
-   "recruiter_title": "2,828 followers",
-   "recruiter_url": "https://www.linkedin.com/company/shrikrishiv-hr/posts",
-   "trust": "Medium",
-   "trust_notes": [
-    "posted by the company or someone who works there",
-    "names a specific role, company and details",
-    "shared by a job-sharing page, not the company"
-   ],
-   "work_mode": "Hybrid",
-   "id": "b6619e32a34f",
-   "tab": "shreyash-backend-posts",
-   "first_seen": "2026-12-05",
-   "keyword_score": 72,
-   "matched": [
-    "python",
-    "fastapi",
-    "rest",
-    "flask",
-    "django"
    ]
   },
   {
