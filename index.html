@@ -103,6 +103,7 @@ summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:500}
 .ref input.subj{width:100%;box-sizing:border-box}
 .ref label.chk{font-size:13.5px;display:flex;gap:6px;align-items:center;margin:0 0 10px}
 .ref p.note{font-size:13px;color:var(--muted);margin:0 0 10px}
+.postlink{font-size:13.5px;margin:0 0 8px;color:var(--muted)}.postlink a{font-weight:600}
 .postsnip{font-size:14px;line-height:1.5;background:var(--surface);border-left:3px solid var(--line);padding:8px 10px;margin:8px 0;white-space:pre-line;border-radius:6px}
 .empty{padding:36px 24px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px;text-align:center}
 .empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
@@ -330,7 +331,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
         (j.recruiter_title ? '<span class="rt">'+esc(j.recruiter_title.length>70 ? j.recruiter_title.slice(0,70)+"…" : j.recruiter_title)+'</span>' : "")
       : '<span class="rt">Contact in the posting</span>';
     var em = email ? '<span class="em">'+esc(email)+(j.recruiter_email_score ? " ("+esc(j.recruiter_email_score)+")" : "")+'</span>' : "";
-    return '<p class="rec">Recruiter '+who+em+'</p>';
+    return '<p class="rec">'+(j.source==="LinkedIn post" ? "Posted by " : "Recruiter ")+who+em+'</p>';
   }
 
   function tabInfo(id){ return (state.data.tabs.filter(function(t){ return t.id===id; })[0]) || {}; }
@@ -424,7 +425,10 @@ footer ul{padding-left:18px;margin:6px 0 0}
   function postSnip(j){
     if(j.source!=="LinkedIn post" || !j.description) return "";
     var t = j.description.length > 420 ? j.description.slice(0,420).replace(/\s+\S*$/,"")+"…" : j.description;
-    return '<p class="postsnip">'+esc(t)+'</p>';
+    var when = "";
+    if(j.posted){ var dt = new Date(j.posted); if(!isNaN(dt)) when = "Posted " + dt.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}) + " · "; }
+    return '<p class="postsnip">'+esc(t)+'</p>' +
+      '<p class="postlink">'+esc(when)+'<a href="'+esc(j.url)+'" target="_blank" rel="noopener">View original post on LinkedIn ↗</a></p>';
   }
   function jobHTML(j){
     var f = fit(j), ai = aiFor(j) || {};
@@ -456,7 +460,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
       '<div class="tags">'+tags.join("")+'</div>'+postSnip(j)+why+missing+recHTML(j)+'</div>' +
       '<div class="actions">' +
         '<button class="btn primary" data-apply>'+(ai.message?"Copy message and apply":"Open and apply")+'</button>' +
-        (j.recruiter_url ? '<button class="btn" data-li>Message recruiter on LinkedIn</button>' : '') +
+        (j.recruiter_url ? '<button class="btn" data-li>'+(j.source==="LinkedIn post" ? "Message poster on LinkedIn" : "Message recruiter on LinkedIn")+'</button>' : '') +
         (recEmail(j) ? '<button class="btn" data-mail>Email recruiter</button>' : '') +
         '<select class="status" aria-label="Status">'+STATUS_OPTS.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===st?" selected":"")+'>'+o[1]+'</option>'; }).join("")+'</select>' +
       '</div>' + kit + refHTML(j) + '</li>';
