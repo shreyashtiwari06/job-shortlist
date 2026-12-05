@@ -833,7 +833,7 @@ def main():
     run_log, new_jobs = [], []
     tabs_by_id = {t["id"]: t for t in CONFIG["tabs"]}
     for tab in CONFIG["tabs"]:
-        if only and tab["id"] != only:
+        if only and tab["id"] not in only.split(","):
             continue  # --only <tab>: refresh just that tab, keep everything else as it was
         is_posts = tab.get("kind") == "posts"
         base = tabs_by_id.get(tab.get("base_tab"), tab)
@@ -900,7 +900,7 @@ def main():
 
     if only:
         # A one-tab refresh doesn't count as the daily search: keep the old time and other tabs' notes.
-        run_log += [r for r in old.get("run_log", []) if r.get("tab") != only]
+        run_log += [r for r in old.get("run_log", []) if r.get("tab") not in only.split(",")]
     out = {
         "hunter_usage": usage,
         "updated_at": old.get("updated_at") if only and old.get("updated_at") else NOW.isoformat(timespec="minutes"),

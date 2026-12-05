@@ -181,6 +181,39 @@
       "cv_link": "https://drive.google.com/file/d/1Xz1PYI-1sgtno31OmCnotSscpcnYmuEP/view"
     },
     {
+      "id": "shreyash-networking-posts",
+      "kind": "posts",
+      "base_tab": "shreyash-networking",
+      "label": "Shreyash, LinkedIn networking posts",
+      "person": "Shreyash",
+      "full_name": "Shreyash Tiwari",
+      "cv_link": "https://drive.google.com/file/d/1Xz1PYI-1sgtno31OmCnotSscpcnYmuEP/view",
+      "apify_token_env": "APIFY_TOKEN_SHREYASH",
+      "posts_token_env": "APIFY_TOKEN_SHREYASH_POSTS",
+      "max_posts_per_query": 4,
+      "post_queries": [
+        "hiring network software engineer python",
+        "hiring sd-wan engineer",
+        "hiring network automation engineer python",
+        "hiring network security engineer ipsec vpn",
+        "hiring bgp routing engineer",
+        "hiring networking software developer bangalore",
+        "hiring network engineer python noida",
+        "hiring linux networking developer",
+        "hiring network engineer gurgaon"
+      ],
+      "post_must_have_any": [
+        "network",
+        "networking",
+        "sd-wan",
+        "sdwan",
+        "ipsec",
+        "vpn",
+        "bgp",
+        "routing"
+      ]
+    },
+    {
       "id": "shreyash-backend",
       "label": "Shreyash, backend",
       "person": "Shreyash",
@@ -300,6 +333,35 @@
       },
       "full_name": "Shreyash Tiwari",
       "cv_link": "https://drive.google.com/file/d/1Xz1PYI-1sgtno31OmCnotSscpcnYmuEP/view"
+    },
+    {
+      "id": "shreyash-backend-posts",
+      "kind": "posts",
+      "base_tab": "shreyash-backend",
+      "label": "Shreyash, LinkedIn backend posts",
+      "person": "Shreyash",
+      "full_name": "Shreyash Tiwari",
+      "cv_link": "https://drive.google.com/file/d/1Xz1PYI-1sgtno31OmCnotSscpcnYmuEP/view",
+      "apify_token_env": "APIFY_TOKEN_SHREYASH",
+      "posts_token_env": "APIFY_TOKEN_SHREYASH_POSTS",
+      "max_posts_per_query": 4,
+      "post_queries": [
+        "hiring python developer noida",
+        "hiring python developer gurugram",
+        "hiring python backend developer bangalore",
+        "hiring fastapi developer",
+        "hiring python django developer delhi",
+        "hiring python backend developer remote",
+        "hiring python developer 2-4 years",
+        "my team is hiring python backend",
+        "hiring python developer pune"
+      ],
+      "post_must_have_any": [
+        "python",
+        "fastapi",
+        "django",
+        "flask"
+      ]
     },
     {
       "id": "akanksha-java",
