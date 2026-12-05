@@ -55,12 +55,13 @@ Both have about **3 years** of experience. Search range is 2–4 years. Full pro
 - On the site, cards show the recruiter, a **"Message recruiter on LinkedIn"** button (copies the message with the recruiter's first name, opens their profile) and an **"Email recruiter"** button (opens Gmail compose with to, subject "Application: {title} - {full name}" and the message; the user attaches the CV, or set `cv_link` per tab in `config.json` to include a resume link instead).
 - Suggested habit: 5–10 recruiter emails a day at most, from personal Gmail.
 
-## 4c. LinkedIn hiring posts (added 5 Dec 2026)
+## 4c. LinkedIn hiring posts tabs (added 5 Dec 2026)
 
-Each tab has a collapsible **"LinkedIn hiring posts: search and email"** box above the job list (`renderPosts()` in `index.html`). Free, no scraping:
-- Buttons open LinkedIn's own post search in the user's logged-in LinkedIn, newest first, past 24 hours or past week (`POST_SEARCHES` per tab; edit the keyword lists there).
-- "Found a good post? Email them": role, company and post link, then the same referral/recruiter email box as job cards (uses the tab's standard pitch).
-- An automatic version (Apify `harvestapi/linkedin-post-search`, about $0.50/month per tab at 10 posts/day) was discussed but not built; it waits on checking each Apify account's spare credit.
+Tabs with `"kind": "posts"` in `config.json` collect public LinkedIn posts ("We're hiring ... send your CV to ...") automatically:
+- Source: Apify `harvestapi/linkedin-post-search` (no LinkedIn login), `settings.linkedin_posts`: past 24h, newest first, `max_posts_per_query` 5 × the tab's `post_queries` (5 queries → 25 posts/day, about $1.50/month at $2 per 1,000), hard cap per run.
+- `fetch_jobs.py` → `post_to_row()` turns a post into a job row: role pulled from the text ("Hiring post" if none), company from the author's headline, author as recruiter, emails pulled from the text, source "LinkedIn post". `score_post()` keeps only real hiring posts and drops job-seeker posts, off-stack posts (`post_must_have_any`), experience outside the base tab's range, and posts that only name other cities. Scoring uses the **base tab's** keywords (`base_tab`).
+- **Only Akanksha's tab exists so far: `akanksha-java-posts`** (base `akanksha-java`, her Apify token). The user chose one posts tab per existing tab, starting with hers; add Shreyash's (`shreyash-networking-posts`, `shreyash-backend-posts`) only after he has checked his Apify credit.
+- Site: post cards show the post text, the author as recruiter, and the email box defaults to the recruiter version with the author's first name and the email from the post. `referral_pitch.py` maps posts tabs to their base tab for pitches.
 
 ## 5. Schedule (changed 3 Dec 2026)
 
@@ -131,6 +132,7 @@ Only use facts from `profiles.md`. Never exaggerate numbers or invent skills.
 - Big companies often post many near-identical listings (Infosys posted about 10 Java roles in one night, many for Hyderabad): mark one or two best-located ones Maybe/Apply and tell the user to apply to just one or two.
 - Emails in postings can be company inboxes (for example Oracle's accommodations address), not recruiters. Say so in the reason. The site already hides accommodation, no-reply, support and privacy inboxes from the "Email recruiter" button.
 - When a job names a recruiter, mention it in the reply so they use "Message recruiter on LinkedIn".
+- **LinkedIn post rows** (tab ids ending `-posts`, source "LinkedIn post"): judge from the post text and the base tab's profile. Same experience/city/stack rules. The "title" is extracted and may be rough; say the real role in the reason. A post with an email or a named hiring manager is worth more (mention it). Skip posts that are really agency spam with no role, or generic "we're hiring across teams" with no matching role.
 
 ## 8. Open decisions and ideas
 

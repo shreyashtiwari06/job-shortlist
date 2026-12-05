@@ -42,6 +42,13 @@
       "min_confidence": 80,
       "max_per_run_per_person": 2,
       "max_charge_usd_per_run": 0.2
+    },
+    "linkedin_posts": {
+      "enabled": true,
+      "actor": "harvestapi/linkedin-post-search",
+      "price_per_post_usd": 0.002,
+      "posted_limit": "24h",
+      "max_posts_per_query": 5
     }
   },
   "tabs": [
@@ -410,6 +417,28 @@
       },
       "full_name": "Akanksha Varshney",
       "cv_link": ""
+    },
+    {
+      "id": "akanksha-java-posts",
+      "kind": "posts",
+      "base_tab": "akanksha-java",
+      "label": "Akanksha, LinkedIn hiring posts",
+      "person": "Akanksha",
+      "full_name": "Akanksha Varshney",
+      "cv_link": "",
+      "apify_token_env": "APIFY_TOKEN_AKANKSHA",
+      "post_queries": [
+        "hiring java developer gurugram",
+        "hiring java developer noida",
+        "hiring java developer delhi",
+        "hiring spring boot developer bangalore",
+        "hiring java backend developer remote"
+      ],
+      "post_must_have_any": [
+        "java",
+        "spring boot",
+        "spring"
+      ]
     }
   ]
 }

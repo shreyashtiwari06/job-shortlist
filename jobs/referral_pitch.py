@@ -60,8 +60,11 @@ def hits(text, kws):
     return sum(len(re.findall(r"(?<![a-z0-9])" + re.escape(k.strip()), text)) for k in kws)
 
 
+BASE = {t["id"]: t.get("base_tab", t["id"]) for t in json.load(open("jobs/config.json"))["tabs"]}
+
+
 def pitch_for(job):
-    tab = job["tab"]
+    tab = BASE.get(job["tab"], job["tab"])
     title = (job.get("title") or "").lower()
     text = " ".join([job.get("title") or "", job.get("description") or "", job.get("skills") or ""]).lower()
     ai_kw = r"\b(ai|genai|llm|rag|ml)\b"

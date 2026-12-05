@@ -103,15 +103,7 @@ summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:500}
 .ref input.subj{width:100%;box-sizing:border-box}
 .ref label.chk{font-size:13.5px;display:flex;gap:6px;align-items:center;margin:0 0 10px}
 .ref p.note{font-size:13px;color:var(--muted);margin:0 0 10px}
-.posts{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 16px;padding:0}
-.posts>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style-position:inside}
-.posts .pin{padding:0 16px 14px}
-.posts .row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
-.posts .seg{display:inline-flex;gap:6px;margin:0 0 10px;font-size:13.5px;align-items:center}
-.posts p.note{font-size:13px;color:var(--muted);margin:0 0 10px}
-.posts h3{font-size:14px;margin:12px 0 8px}
-.posts input[type=text],.posts input[type=email],.posts input[type=url]{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;flex:1;min-width:160px}
-.posts .ref{padding:0}
+.postsnip{font-size:14px;line-height:1.5;background:var(--surface);border-left:3px solid var(--line);padding:8px 10px;margin:8px 0;white-space:pre-line;border-radius:6px}
 .empty{padding:36px 24px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px;text-align:center}
 .empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
 header h1 a{color:inherit;text-decoration:none}
@@ -214,7 +206,6 @@ footer ul{padding-left:18px;margin:6px 0 0}
         <button class="view" data-view="week" aria-pressed="false">This week</button>
         <button class="view" data-view="mine" aria-pressed="false">My applications</button>
       </div>
-      <details class="posts" id="posts"></details>
       <ol class="list" id="list"></ol>
       <footer id="sources"></footer>
     </div>
@@ -343,6 +334,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
   }
 
   function tabInfo(id){ return (state.data.tabs.filter(function(t){ return t.id===id; })[0]) || {}; }
+  function baseTab(id){ return tabInfo(id).base_tab || id; }
 
   function outreachText(j, ai){
     var t = tabInfo(j.tab), name = t.full_name || t.person || "";
@@ -364,7 +356,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
     var t = tabInfo(j.tab), me = t.full_name || t.person || "", ai = aiFor(j) || {};
     var hi = r.name ? "Hi " + r.name.trim().split(/\s+/)[0] + "," : "Hi,";
     var rk = r.rkgit ? "I saw that we're both from RKGIT (Raj Kumar Goel Institute of Technology), so I hope you don't mind me reaching out. " : "";
-    var pitch = ai.pitch || REF_PITCH[j.tab] || "";
+    var pitch = ai.pitch || REF_PITCH[j.tab] || REF_PITCH[baseTab(j.tab)] || "";
     var link = j.url || j.apply_url || "";
     var cv = t.cv_link ? "My resume: " + t.cv_link + "." : "I've attached my resume.";
     if(r.to === "recruiter"){
@@ -377,18 +369,22 @@ footer ul{padding-left:18px;margin:6px 0 0}
         "Would you be open to referring me for this role? " + cv + " If you're not the right person, a pointer to someone in the team would mean a lot too.\n\nThank you for your time,\n" + me };
   }
   function refHTML(j){
-    var r = refs[j.tab+":"+j.id] || {}, co = j.company || "", d = refDraft(j, r);
+    var r = refs[j.tab+":"+j.id] || {}, co = j.company || "";
+    if(j.source==="LinkedIn post" && !refs[j.tab+":"+j.id]){  // the author is usually the one hiring
+      r = { to: "recruiter", name: String(j.recruiter_name||"").split(/\s+/)[0] || "" };
+    }
+    var d = refDraft(j, r);
     return '<details class="refd"><summary>Email someone at the company (referral or recruiter)</summary><div class="kit ref">' +
       '<h3>1. Find someone at '+esc(co||"the company")+' (opens LinkedIn search)</h3><div class="row">' +
         '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPeople("RKGIT "+co))+'">RKGIT alumni</a>' +
-        '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPeople((REF_TEAM[j.tab]||"engineer")+" "+co))+'">People in the team</a>' +
+        '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPeople((REF_TEAM[j.tab]||REF_TEAM[baseTab(j.tab)]||"engineer")+" "+co))+'">People in the team</a>' +
         '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPeople("talent acquisition "+co))+'">Recruiters / HR</a></div>' +
       '<h3>2. Who are you writing to?</h3><div class="row">' +
         '<label class="chk"><input type="radio" name="to-'+esc(j.tab+j.id)+'" data-rf="to" value="employee"'+(r.to!=="recruiter"?" checked":"")+'> An employee (ask for a referral)</label>' +
         '<label class="chk"><input type="radio" name="to-'+esc(j.tab+j.id)+'" data-rf="to" value="recruiter"'+(r.to==="recruiter"?" checked":"")+'> A recruiter or HR (ask them to consider you)</label></div>' +
       '<h3>3. Their name and work email</h3><div class="row">' +
         '<input type="text" data-rf="name" placeholder="First name" value="'+esc(r.name||"")+'">' +
-        '<input type="email" data-rf="email" placeholder="name@company.com" value="'+esc(r.email||"")+'"></div>' +
+        '<input type="email" data-rf="email" placeholder="name@company.com" value="'+esc(r.email||String(j.emails||"").split(/[,\s]+/)[0]||"")+'"></div>' +
       '<label class="chk"><input type="checkbox" data-rf="rkgit"'+(r.rkgit?" checked":"")+'> They\'re from RKGIT (adds a line about it)</label>' +
       '<h3>4. Check the email, edit if you like</h3>' +
       '<input type="text" class="subj" data-rf="subject" value="'+esc(d.subject)+'" style="margin:0 0 8px">' +
@@ -425,55 +421,11 @@ footer ul{padding-left:18px;margin:6px 0 0}
     });
   }
 
-  // ---- LinkedIn hiring posts: one-click searches + email from a post ----
-  var POST_SEARCHES = {
-    "akanksha-java": ['"hiring" "java developer" gurugram', '"hiring" "java developer" noida', '"hiring" "java developer" delhi',
-      '"hiring" "spring boot" bangalore', '"hiring" "java backend" remote', '"send your resume" "spring boot"'],
-    "shreyash-backend": ['"hiring" "python developer" gurugram', '"hiring" "python developer" noida', '"hiring" "python developer" bangalore',
-      '"hiring" fastapi', '"hiring" "python backend" remote', '"send your resume" python django'],
-    "shreyash-networking": ['"hiring" "network automation"', '"hiring" sd-wan', '"hiring" "network software engineer"',
-      '"hiring" "python" "network engineer"', '"hiring" vpn ipsec developer', '"hiring" "network developer" bangalore']
-  };
-  var postRange = load("postRange"); if(typeof postRange !== "string") postRange = "past-24h";
-  function liPosts(q){
-    return "https://www.linkedin.com/search/results/content/?keywords=" + encodeURIComponent(q) +
-      "&datePosted=" + encodeURIComponent('"' + postRange + '"') + "&sortBy=" + encodeURIComponent('"date_posted"');
+  function postSnip(j){
+    if(j.source!=="LinkedIn post" || !j.description) return "";
+    var t = j.description.length > 420 ? j.description.slice(0,420).replace(/\s+\S*$/,"")+"…" : j.description;
+    return '<p class="postsnip">'+esc(t)+'</p>';
   }
-  function renderPosts(){
-    var el = document.getElementById("posts"), qs = POST_SEARCHES[state.tab] || [], wasOpen = el.open;
-    var pr = load("postRefs")[state.tab] || {};
-    var btns = qs.map(function(q){ return '<a class="btn" target="_blank" rel="noopener" href="'+esc(liPosts(q))+'">'+esc(q.replace(/"/g,""))+'</a>'; }).join("");
-    el.innerHTML = '<summary>LinkedIn hiring posts: search and email</summary><div class="pin">' +
-      '<p class="note">Many roles are only posted as LinkedIn posts (“We’re hiring… send your CV to…”). These open LinkedIn’s post search with the newest posts first, in your own logged-in LinkedIn.</p>' +
-      '<div class="seg">Show posts from: <label class="chk"><input type="radio" name="prange" value="past-24h"'+(postRange==="past-24h"?" checked":"")+'> past 24 hours</label>' +
-      '<label class="chk"><input type="radio" name="prange" value="past-week"'+(postRange==="past-week"?" checked":"")+'> past week</label></div>' +
-      '<div class="row">'+btns+'</div>' +
-      '<h3>Found a good post? Email them</h3><div class="row">' +
-        '<input type="text" data-pp="title" placeholder="Role, e.g. Java Developer" value="'+esc(pr.title||"")+'">' +
-        '<input type="text" data-pp="company" placeholder="Company" value="'+esc(pr.company||"")+'">' +
-        '<input type="url" data-pp="url" placeholder="Link to the post" value="'+esc(pr.url||"")+'"></div>' +
-      '<div class="ref" data-postref></div></div>';
-    el.open = wasOpen;
-    el.querySelectorAll('input[name=prange]').forEach(function(x){ x.addEventListener("change", function(){ postRange = x.value; save("postRange", postRange); renderPosts(); document.getElementById("posts").open = true; }); });
-    var holder = el.querySelector("[data-postref]");
-    function pseudo(){
-      var v = function(n){ return el.querySelector('[data-pp="'+n+'"]').value.trim(); };
-      return { tab: state.tab, id: "post", title: v("title") || "open", company: v("company") || "your company", url: v("url"), source: "LinkedIn post" };
-    }
-    function savePP(){
-      var all = load("postRefs"); all[state.tab] = { title: el.querySelector('[data-pp="title"]').value, company: el.querySelector('[data-pp="company"]').value, url: el.querySelector('[data-pp="url"]').value };
-      save("postRefs", all);
-    }
-    function build(){
-      var job = pseudo();
-      holder.innerHTML = refHTML(job).replace(/^<details class="refd"><summary>[^<]*<\/summary>/, "").replace(/<\/details>$/, "")
-        .replace(/<h3>1\. Find someone[\s\S]*?<\/div>/, "").replace(/<h3>\d\. /g, "<h3>");
-      bindRef(holder, job);
-    }
-    build();
-    el.querySelectorAll("[data-pp]").forEach(function(x){ x.addEventListener("change", function(){ savePP(); build(); }); });
-  }
-
   function jobHTML(j){
     var f = fit(j), ai = aiFor(j) || {};
     var st = (statuses[j.id] && statuses[j.id].value) || "";
@@ -501,7 +453,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
     return '<li class="job '+f.cls+'" data-id="'+esc(j.id)+'">' +
       '<div class="score '+f.cls+'"><b>'+esc(f.value)+'</b><small>'+f.label+'</small></div>' +
       '<div><h2>'+esc(j.title)+fresh+'</h2><p class="co">'+esc(j.company||"Company not shown")+'</p>' +
-      '<div class="tags">'+tags.join("")+'</div>'+why+missing+recHTML(j)+'</div>' +
+      '<div class="tags">'+tags.join("")+'</div>'+postSnip(j)+why+missing+recHTML(j)+'</div>' +
       '<div class="actions">' +
         '<button class="btn primary" data-apply>'+(ai.message?"Copy message and apply":"Open and apply")+'</button>' +
         (j.recruiter_url ? '<button class="btn" data-li>Message recruiter on LinkedIn</button>' : '') +
@@ -531,7 +483,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
     var strong = d.jobs.filter(function(j){ return visible(j) && fit(j).cls==="s-strong"; });
     var applied = Object.keys(statuses).filter(function(id){ return APPLIED.indexOf(statuses[id].value)>=0; }).length;
     var kpi = function(n,l){ return '<div class="kpi"><b>'+n+'</b><span>'+l+'</span></div>'; };
-    document.getElementById("kpis").innerHTML = !d.updated_at ? kpi("0","jobs yet. The search runs every night at 9 PM")
+    document.getElementById("kpis").innerHTML = !d.updated_at ? kpi("0","jobs yet. The search runs every day around 1 PM")
       : kpi(today.length,"new in the latest search") + kpi(strong.length,"strong matches this week") + kpi(applied,"applications tracked");
 
     document.getElementById("boards").innerHTML = d.tabs.map(function(t, i){
@@ -544,7 +496,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
       var app = Object.keys(statuses).filter(function(id){ var s=statuses[id]; return s.tab===t.id && APPLIED.indexOf(s.value)>=0; }).length;
       var top = mine.slice().sort(function(a,b){ return fit(b).sort - fit(a).sort; }).slice(0,3);
       var role = t.label.indexOf(",")>=0 ? t.label.split(",").slice(1).join(",").trim() : t.label;
-      role = role.charAt(0).toUpperCase() + role.slice(1) + " roles";
+      role = t.kind==="posts" ? "Hiring posts on LinkedIn" : role.charAt(0).toUpperCase() + role.slice(1) + " roles";
       var tops = top.length ? top.map(function(j){
           var f = fit(j), val = f.label.indexOf("/10")>=0 ? f.value + "/10" : f.value + "%";
           return '<li><span class="chip '+f.cls+'">'+esc(val)+'</span><div><div class="t">'+esc(j.title)+'</div><div class="c">'+esc(j.company)+(j.work_mode?", "+esc(j.work_mode):"")+'</div></div></li>';
@@ -562,7 +514,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
     var foot = document.getElementById("home-foot");
     if(d.updated_at){
       var when = new Date(d.updated_at);
-      foot.textContent = "Last search " + when.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}) + ". New jobs arrive every night around 9 PM.";
+      foot.textContent = "Last search " + when.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}) + ". New jobs arrive every day around 1 PM.";
     }
   }
 
@@ -595,7 +547,6 @@ footer ul{padding-left:18px;margin:6px 0 0}
       list.innerHTML = items.map(jobHTML).join("");
     }
     list.querySelectorAll(".job").forEach(bindJob);
-    renderPosts();
     renderSources();
   }
 

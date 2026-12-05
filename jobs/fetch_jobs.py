@@ -522,6 +522,136 @@ def score_job(job, tab):
     return score, matched, None
 
 
+# ---------------------------------------------------------------- LinkedIn hiring posts
+# Tabs with "kind": "posts" collect public LinkedIn posts ("We're hiring ... send your CV")
+# through an Apify post-search actor (no LinkedIn login), then filter them here.
+
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+HIRING_RE = re.compile(r"\b(hiring|we'?re hiring|we are hiring|job opening|openings?|vacanc(?:y|ies)|"
+                       r"looking for (?:an? )?(?:experienced |skilled |talented )?[\w+#./-]+ (?:developers?|engineers?)|"
+                       r"(?:send|share|drop|mail) (?:your |me your |us your )?(?:cv|resume|profile)|apply now|immediate requirement)\b", re.I)
+SEEKER_RE = re.compile(r"(open ?to ?work|#opentowork|i(?: am|'m) (?:actively )?(?:looking|seeking) for (?:a )?(?:new )?(?:job|role|opportunit)|"
+                       r"(?:looking|seeking) for (?:a )?(?:new )?(?:job|role|opportunit)|serving (?:my )?notice|"
+                       r"laid off|please help me find)", re.I)
+ROLE_RE = re.compile(r"(?:hiring|looking for|opening for|openings? for|requirement for|position)[\s:!|–-]*(?:an?\s+|for\s+)?"
+                     r"(?:experienced\s+|senior\s+|sr\.?\s+)?((?:[A-Za-z][A-Za-z0-9+#./-]*\s+){0,4}?"
+                     r"(?:developer|engineer|sde(?:[- ]?\d)?|programmer)s?)\b", re.I)
+OTHER_CITIES = ["hyderabad", "chennai", "mumbai", "pune", "kolkata", "ahmedabad", "kochi", "jaipur", "chandigarh",
+                "indore", "coimbatore", "trivandrum", "thiruvananthapuram", "mysore", "nagpur", "bhubaneswar", "lucknow"]
+CITY_ALIASES = {"gurugram": ["gurgaon"], "bengaluru": ["bangalore"], "delhi": ["delhi ncr", "ncr", "new delhi"], "noida": ["greater noida"]}
+
+
+def fetch_linkedin_posts(tab):
+    cfg = SETTINGS.get("linkedin_posts") or {}
+    if not cfg.get("enabled"):
+        return [], ["linkedin posts: switched off in settings"]
+    token = os.environ.get(tab["apify_token_env"], "").strip()
+    if not token:
+        return [], [f"linkedin posts: {tab['apify_token_env']} is not set, skipped"]
+    from apify_client import ApifyClient
+
+    per_q = int(cfg.get("max_posts_per_query", 5))
+    queries = tab["post_queries"]
+    n = per_q * len(queries)
+    run_input = {"searchQueries": queries, "maxPosts": per_q, "postedLimit": cfg.get("posted_limit", "24h"),
+                 "sortBy": "date", "profileScraperMode": "short", "scrapeReactions": False, "scrapeComments": False}
+    try:
+        client = ApifyClient(token)
+        cap = Decimal(str(round(n * cfg.get("price_per_post_usd", 0.002) * 1.5 + 0.01, 3)))
+        run = client.actor(cfg["actor"]).call(run_input=run_input, max_items=n, max_total_charge_usd=cap)
+        if run is None:
+            return [], ["linkedin posts: run did not finish"]
+        ds_id = run.get("defaultDatasetId") if isinstance(run, dict) else getattr(run, "default_dataset_id", None)
+        items = list(client.dataset(ds_id).iterate_items())
+    except Exception as exc:
+        return [], [f"linkedin posts: {exc}"]
+
+    rows = [r for r in (post_to_row(it) for it in items) if r]
+    log(f"  linkedin posts: {len(items)} fetched, {len(rows)} usable")
+    return rows, []
+
+
+def post_to_row(it):
+    if not isinstance(it, dict) or (it.get("type") not in (None, "post")):
+        return None
+    text = clean(it.get("content"))
+    url = clean(it.get("linkedinUrl")) or clean((it.get("socialContent") or {}).get("shareUrl"))
+    if not text or not url:
+        return None
+    a = it.get("author") or {}
+    name, info = clean(a.get("name")), clean(a.get("info"))
+    m = ROLE_RE.search(text)
+    role = re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+    role = role[:1].upper() + role[1:] if role else "Hiring post"
+    co = ""
+    cm = re.search(r"(?:\bat\b|@)\s*([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,3})", info or "")
+    if cm:
+        co = cm.group(1).strip(" .,|")
+    if not co and clean(a.get("type")).lower() == "company":
+        co = name
+    posted = it.get("postedAt") or {}
+    emails = sorted(set(e.rstrip(".") for e in EMAIL_RE.findall(text)))
+    return {
+        "source": "LinkedIn post", "title": role, "company": co or name,
+        "location": "", "url": url, "apply_url": url,
+        "posted": clean(posted.get("date")) if isinstance(posted, dict) else clean(posted),
+        "description": text, "is_remote": bool(re.search(r"\bremote\b|work from home|wfh", text, re.I)),
+        "experience_text": "", "salary": "", "skills": "", "emails": ", ".join(emails),
+        "recruiter_name": name, "recruiter_title": info, "recruiter_url": clean(a.get("linkedinUrl")),
+    }
+
+
+def score_post(job, tab, base):
+    """Like score_job, but for free-text hiring posts. Returns (score, matched, drop_reason)."""
+    text = job["description"].lower()
+    if not HIRING_RE.search(text):
+        return 0, [], "not a hiring post"
+    if SEEKER_RE.search(text):
+        return 0, [], "job-seeker post"
+    if not any(contains(text, w) for w in tab.get("post_must_have_any", [])):
+        return 0, [], "off-target stack"
+    for w in base["avoid_in_title"]:
+        if contains(job["title"].lower(), w):
+            return 0, [], f"role has '{w.strip()}'"
+
+    lo, hi = parse_experience(job["description"][:2500])
+    exp = base["experience"]
+    if lo is not None and lo > exp["max"]:
+        return 0, [], f"needs {lo}+ years"
+    if hi is not None and hi < exp["min"]:
+        return 0, [], f"for {hi} years or less"
+    if lo is not None:
+        job["experience_text"] = f"{lo}-{hi} yrs" if hi is not None else f"{lo}+ yrs"
+
+    targets = []
+    for c in base["cities"]:
+        targets += [c.lower()] + CITY_ALIASES.get(c.lower(), [])
+    found = [c for c in base["cities"] if any(contains(text, t) for t in [c.lower()] + CITY_ALIASES.get(c.lower(), []))]
+    remote = job["is_remote"] or "pan india" in text
+    if found:
+        job["location"] = ", ".join(found)
+    elif remote and base.get("include_remote"):
+        job["location"] = "Remote"
+    else:
+        others = [c for c in OTHER_CITIES if contains(text, c)]
+        if others:
+            return 0, [], "other city"
+
+    raw, matched = 0, []
+    for word, weight in base["keywords"].items():
+        if contains(text, word.strip()):
+            raw += weight
+            matched.append(word.strip())
+    for word, penalty in base["avoid_in_text"].items():
+        if contains(text, word):
+            raw += penalty
+    if job["emails"]:
+        raw += 4  # an email to write to is worth a lot for these
+    best = sum(sorted(base["keywords"].values(), reverse=True)[:6])
+    score = max(0, min(100, round(25 + 75 * raw / best)))
+    return score, matched, None
+
+
 # ---------------------------------------------------------------- main
 
 def sample_rows(tab):
@@ -541,6 +671,17 @@ def sample_rows(tab):
              "Java 17, Spring Boot microservices, Kafka, Redis, MySQL, JWT. 3-5 years."),
         ],
     }
+    if tab.get("kind") == "posts":
+        items = [
+            {"type": "post", "linkedinUrl": f"https://www.linkedin.com/posts/example_{tab['id']}_1",
+             "content": "We're hiring! Java Developer (Spring Boot, Microservices, Kafka) in Gurugram. 3-5 years. "
+                        "Send your resume to jobs@example.com",
+             "author": {"name": "Riya Sharma", "info": "Talent Acquisition at Example Fintech",
+                        "linkedinUrl": "https://www.linkedin.com/in/example"}, "postedAt": {"date": TODAY}},
+            {"type": "post", "linkedinUrl": f"https://www.linkedin.com/posts/example_{tab['id']}_2",
+             "content": "#OpenToWork I am looking for a new job as a Java developer.", "author": {"name": "A Seeker"}},
+        ]
+        return [r for r in (post_to_row(it) for it in items) if r]
     out = []
     for i, (t, c, loc, d) in enumerate(sample.get(tab["id"], [])):
         out.append({"source": "Sample", "title": t, "company": c, "location": loc,
@@ -566,9 +707,14 @@ def main():
     known_fp = {(j["tab"], fingerprint(j["title"], j["company"])) for j in kept}
 
     run_log, new_jobs = [], []
+    tabs_by_id = {t["id"]: t for t in CONFIG["tabs"]}
     for tab in CONFIG["tabs"]:
+        is_posts = tab.get("kind") == "posts"
+        base = tabs_by_id.get(tab.get("base_tab"), tab)
         if use_sample:
             rows, errors = sample_rows(tab), []
+        elif is_posts:
+            rows, errors = fetch_linkedin_posts(tab)
         else:
             rows, errors = fetch_jobspy(tab)
             n_rows, n_err = fetch_naukri(tab)
@@ -587,8 +733,12 @@ def main():
             fp = fingerprint(job["title"], job["company"])
             if (tab["id"], jid) in known_ids or (tab["id"], fp) in known_fp:
                 continue
-            job["work_mode"] = work_mode(job)
-            score, matched, reason = score_job(job, tab)
+            if is_posts:
+                score, matched, reason = score_post(job, tab, base)
+                job["work_mode"] = work_mode(job)
+            else:
+                job["work_mode"] = work_mode(job)
+                score, matched, reason = score_job(job, tab)
             if reason:
                 dropped[reason] = dropped.get(reason, 0) + 1
                 continue
@@ -623,7 +773,8 @@ def main():
         "updated_at": NOW.isoformat(timespec="minutes"),
         "date": TODAY,
         "tabs": [{"id": t["id"], "label": t["label"], "person": t["person"],
-                  "full_name": t.get("full_name", t["person"]), "cv_link": t.get("cv_link", "")} for t in CONFIG["tabs"]],
+                  "full_name": t.get("full_name", t["person"]), "cv_link": t.get("cv_link", ""),
+                  "kind": t.get("kind", "jobs"), "base_tab": t.get("base_tab", t["id"])} for t in CONFIG["tabs"]],
         "run_log": run_log,
         "jobs": new_jobs + kept,
     }
