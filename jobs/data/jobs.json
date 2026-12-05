@@ -42,21 +42,6 @@
  ],
  "run_log": [
   {
-   "tab": "akanksha-java-posts",
-   "fetched": 25,
-   "new": 2,
-   "dropped": {
-    "needs 5+ years": 4,
-    "needs 9+ years": 1,
-    "job-seeker post": 3,
-    "needs 6+ years": 1,
-    "internship, fresher or referral-farming post": 8,
-    "needs 10+ years": 1,
-    "immediate joiners only": 4
-   },
-   "errors": []
-  },
-  {
    "tab": "shreyash-networking",
    "fetched": 116,
    "new": 25,
@@ -104,64 +89,6 @@
   }
  ],
  "jobs": [
-  {
-   "source": "LinkedIn post",
-   "title": "Java Backend Developer",
-   "company": "VLink Inc",
-   "location": "Gurugram",
-   "url": "https://www.linkedin.com/posts/ganesh-thik_hiring-java-backend-developer-company-activity-7534866992542183424-P73r",
-   "apply_url": "https://www.linkedin.com/posts/ganesh-thik_hiring-java-backend-developer-company-activity-7534866992542183424-P73r",
-   "posted": "2026-12-05T06:31:22.081Z",
-   "description": "🚨 Hiring: Java Backend Developer\n\n🏢 Company: VLink Inc\n📍 Location: Gurugram\n💼 Experience: 3–5 Years\n\n📄 Requirements:\nBuild scalable, high-performance backend applications using Java 11+, Spring Boot, and Microservices architecture. Required expertise in REST APIs, Spring Cloud, Hibernate, JPA, MySQL, and NoSQL databases. Hands-on experience with localization (multilingual, multi-currency, timezone management), multi-tenant architecture, and distributed systems design is essential.\n\n👉 Apply: ankit.malik@vlinkinfo.com\n\n📌 Post Reference: Pranav Jambare\n\n━━━━━━━━━━━━━━━━━━━━\n🤖 GenAI Jobs – WhatsApp Channel!\n🔹 AI / ML & GenAI openings\n🔹 Cutting-edge tech roles\n👉 Follow: https://lnkd.in/dVGDDEJM",
-   "is_remote": false,
-   "experience_text": "3-5 yrs",
-   "salary": "",
-   "skills": "",
-   "emails": "ankit.malik@vlinkinfo.com",
-   "recruiter_name": "Ganesh Thik",
-   "recruiter_title": "23k+ LinkedIn Followers | Helping Job Seekers | Enovia 3DExperience PLM Quality Enginner | 10+ Yrs | Selenium, JMeter, OWASP ZAP, N8N Automation, ISTQB Certified ®",
-   "recruiter_url": "https://www.linkedin.com/in/ganesh-thik?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAGF48K4BFJcNPfsc3hYfG5uvy2Lerd2b31g",
-   "work_mode": "",
-   "id": "ff277c7446b4",
-   "tab": "akanksha-java-posts",
-   "first_seen": "2026-12-05",
-   "keyword_score": 100,
-   "matched": [
-    "java",
-    "spring boot",
-    "microservices",
-    "rest",
-    "hibernate",
-    "jpa",
-    "mysql"
-   ]
-  },
-  {
-   "source": "LinkedIn post",
-   "title": "Hiring post",
-   "company": "Tech Mahindra Limited",
-   "location": "Gurugram, Noida, Bengaluru",
-   "url": "https://www.linkedin.com/posts/tejasvi-kapoor_techmahindra-experiencedhiring-itjobs-activity-7534836640775770112-1O8r",
-   "apply_url": "https://www.linkedin.com/posts/tejasvi-kapoor_techmahindra-experiencedhiring-itjobs-activity-7534836640775770112-1O8r",
-   "posted": "2026-12-05T04:30:45.656Z",
-   "description": "🚨 MEGA EXPERIENCED HIRING | TECH MAHINDRA 💼\n\n🌟 BUILD YOUR CAREER WITH TECH MAHINDRA!\n\nExplore career opportunities for experienced professionals across IT services, digital transformation, telecommunications, consulting, cybersecurity and business operations.\n\n🏢 COMPANY: Tech Mahindra Limited (Mahindra Group)\n\n📍 JOB LOCATIONS:\nPune | Bengaluru | Hyderabad | Chennai | Noida | Gurugram | Mumbai | Kolkata | Other Locations Across India\n\n💼 POTENTIAL JOB PROFILES:\n\n- Senior Project Manager\n- Technical Architect\n- Software Development Managerg\n- Java Developer\n- Python Developer\n- Cloud Solutions Architect\n- Cybersecurity Manager\n- Data Engineer\n- Business Analyst\n- Network Engineer\n- DevOps Engineer\n- SAP Consultant\n- Quality Assurance Manager\n- IT Operations Manager\n\n🎓 QUALIFICATION:\nB.E. / B.Tech / BCA / MCA / B.Sc / M.Sc / MBA / Relevant Degree (Role Dependent)\n\n⏳ WORK EXPERIENCE:\n\n- 3–5 Years\n- 5–8 Years\n- 8–12 Years\n- 10–15 Years\n\nExpected sellery -15-30LPA\n\n👉🏻 Apply now: https://lnkd.in/dRV8aaWr\n\n🏭 CAREER DOMAINS:\nIT Services | Software Development | Cloud Computing | Cybersecurity | Telecommunications | Data Analytics | Digital Transformation | Project Management | Business Operations\n\n#TechMahindra #ExperiencedHiring #ITJobs #SoftwareJobs #EngineeringJobs #CloudComputing #CyberSecurityJobs #DataEngineering #IndiaJobs",
-   "is_remote": false,
-   "experience_text": "3-5 yrs",
-   "salary": "",
-   "skills": "",
-   "emails": "",
-   "recruiter_name": "Tejasvi Kapoor",
-   "recruiter_title": "27 followers",
-   "recruiter_url": "https://www.linkedin.com/company/tejasvi-kapoor/posts",
-   "work_mode": "",
-   "id": "133744d6fa63",
-   "tab": "akanksha-java-posts",
-   "first_seen": "2026-12-05",
-   "keyword_score": 42,
-   "matched": [
-    "java"
-   ]
-  },
   {
    "source": "Linkedin",
    "title": "Staff Network and IP Engineer",

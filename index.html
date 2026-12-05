@@ -104,6 +104,9 @@ summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:500}
 .ref label.chk{font-size:13.5px;display:flex;gap:6px;align-items:center;margin:0 0 10px}
 .ref p.note{font-size:13px;color:var(--muted);margin:0 0 10px}
 .postlink{font-size:13.5px;margin:0 0 8px;color:var(--muted)}.postlink a{font-weight:600}
+.trust{font-size:13.5px;margin:0 0 6px;color:var(--muted)}.trust b{color:var(--text);font-weight:600}
+.tb{display:inline-block;font-weight:700;font-size:12px;padding:2px 8px;border-radius:999px;margin-right:8px}
+.tb-high{background:#e3f4e8;color:#17663a}.tb-medium{background:#fff1d6;color:#8a5a00}
 .postsnip{font-size:14px;line-height:1.5;background:var(--surface);border-left:3px solid var(--line);padding:8px 10px;margin:8px 0;white-space:pre-line;border-radius:6px}
 .empty{padding:36px 24px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px;text-align:center}
 .empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
@@ -427,7 +430,9 @@ footer ul{padding-left:18px;margin:6px 0 0}
     var t = j.description.length > 420 ? j.description.slice(0,420).replace(/\s+\S*$/,"")+"…" : j.description;
     var when = "";
     if(j.posted){ var dt = new Date(j.posted); if(!isNaN(dt)) when = "Posted " + dt.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}) + " · "; }
-    return '<p class="postsnip">'+esc(t)+'</p>' +
+    var trust = j.trust ? '<p class="trust"><span class="tb tb-'+esc(String(j.trust).toLowerCase())+'">'+esc(j.trust)+' trust</span>' +
+      esc((j.trust_notes||[]).join(" · ")) + (j.trust==="Medium" ? ' <b>Check the original post before emailing.</b>' : '') + '</p>' : "";
+    return '<p class="postsnip">'+esc(t)+'</p>' + trust +
       '<p class="postlink">'+esc(when)+'<a href="'+esc(j.url)+'" target="_blank" rel="noopener">View original post on LinkedIn ↗</a></p>';
   }
   function jobHTML(j){

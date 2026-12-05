@@ -549,6 +549,78 @@ OTHER_CITIES = ["hyderabad", "chennai", "mumbai", "pune", "kolkata", "ahmedabad"
 CITY_ALIASES = {"gurugram": ["gurgaon"], "bengaluru": ["bangalore"], "delhi": ["delhi ncr", "ncr", "new delhi"], "noida": ["greater noida"]}
 
 
+# Trust check for posts: is this a genuine, specific opening worth an email?
+FREE_MAIL = {"gmail.com", "yahoo.com", "yahoo.in", "outlook.com", "hotmail.com", "rediffmail.com", "ymail.com",
+             "live.com", "icloud.com", "proton.me", "protonmail.com", "aol.com", "zohomail.in"}
+PAYMENT_RE = re.compile(r"\b(registration (?:fee|charges?|amount)|security (?:deposit|amount)|refundable (?:fee|deposit)|"
+                        r"pay(?:ment)? (?:of|for) (?:training|registration|joining)|processing fee|joining fee|paid training|"
+                        r"charges? (?:apply|applicable))\b", re.I)
+BAIT_RE = re.compile(r"(comment\s*[\"'“]?\s*interested|like\s*(?:,|and|&)\s*(?:share|repost)|follow (?:me|us|our page) for (?:more )?(?:job|update|opening)|"
+                     r"tag (?:someone|your friends)|repost (?:for|to) (?:reach|help))", re.I)
+AGGREGATOR_RE = re.compile(r"(helping job ?seekers|job (?:updates|alerts|openings daily)|jobs? for you|hiring updates|daily jobs|"
+                           r"career (?:coach|guidance)|placement|job ?seekers|\bfollowers\b|job posts?)", re.I)
+MEGA_RE = re.compile(r"(mega(?: \w+)? (?:hiring|drive)|bulk hiring|multiple (?:roles|positions|openings)|various (?:roles|positions)|"
+                     r"across (?:all )?(?:teams|domains|technologies)|walk-?in drive|hiring for (?:all|multiple) )", re.I)
+ATS_RE = re.compile(r"(https?://\S*(?:careers|/jobs?/|greenhouse\.io|lever\.co|workday|myworkdayjobs|smartrecruiters|"
+                    r"zohorecruit|naukri\.com/job|linkedin\.com/jobs)\S*)", re.I)
+PHONE_RE = re.compile(r"(?:\+91[\s-]?)?\b[6-9]\d{9}\b|whats\s?app|wa\.me/", re.I)
+CO_STOP = {"inc", "ltd", "limited", "pvt", "private", "technologies", "technology", "solutions", "india", "corp", "corporation",
+           "llc", "services", "software", "systems", "group", "global", "the", "and", "labs", "tech", "consulting", "co"}
+
+
+def _co_tokens(company):
+    words = [w for w in re.findall(r"[a-z0-9]+", (company or "").lower()) if w not in CO_STOP and len(w) >= 3]
+    return words
+
+
+def post_trust(job):
+    """Return (level, notes, drop_reason). level is High, Medium or Low."""
+    text = job["description"]
+    if PAYMENT_RE.search(text):
+        return "Low", ["asks for a payment"], "asks for a payment"
+    co = job.get("company", "") if job.get("company_known", True) else ""
+    toks = _co_tokens(co)
+    headline = (job.get("recruiter_title") or "").lower()
+    poster = (job.get("recruiter_name") or "").lower()
+    emails = [e.lower() for e in (job.get("emails") or "").split(", ") if e]
+    work = [e for e in emails if e.split("@")[-1] not in FREE_MAIL]
+    pts, notes = 0, []
+
+    def dom_match(e):
+        label = e.split("@")[-1].split(".")[0]
+        return any(t in label or label in t for t in toks) or (len(label) >= 4 and label in re.sub(r"\W", "", co.lower()))
+
+    if work and toks and any(dom_match(e) for e in work):
+        pts += 3; notes.append("work email matches the company")
+    elif work and toks:
+        agency = [t for t in re.findall(r"[a-z0-9]+", headline) if len(t) >= 4 and t not in CO_STOP]
+        if any(any(t in e.split("@")[-1] for t in agency) for e in work):
+            pts += 1; notes.append("recruiter's own agency email")
+        else:
+            pts -= 1; notes.append("email domain doesn't match the company")
+    elif work:
+        pts += 1; notes.append("work email given")
+    if toks and (any(t in headline for t in toks) or any(t in poster for t in toks)):
+        pts += 2; notes.append("posted by the company or someone who works there")
+    if ATS_RE.search(text):
+        pts += 1; notes.append("links to a careers page or job listing")
+    specific = job["title"] != "Hiring post" and bool(co) and (bool(job.get("experience_text")) or bool(job.get("location")))
+    if specific:
+        pts += 1; notes.append("names a specific role, company and details")
+    if emails and not work and not toks:
+        pts -= 2; notes.append("only a personal email, no company named")
+    if not emails and PHONE_RE.search(text) and not toks:
+        pts -= 2; notes.append("WhatsApp/phone only, no company named")
+    if BAIT_RE.search(text):
+        pts -= 2; notes.append("engagement bait (comment/like/follow)")
+    if AGGREGATOR_RE.search(headline) or AGGREGATOR_RE.search(poster):
+        pts -= 1; notes.append("shared by a job-sharing page, not the company")
+    if MEGA_RE.search(text):
+        pts -= 3; notes.append("generic mass-hiring post")
+    level = "High" if pts >= 3 else "Medium" if pts >= 1 else "Low"
+    return level, notes, ("low trust: " + (", ".join(n for n in notes if n) or "nothing specific")) if level == "Low" else None
+
+
 def fetch_linkedin_posts(tab):
     cfg = SETTINGS.get("linkedin_posts") or {}
     if not cfg.get("enabled"):
@@ -598,15 +670,16 @@ def post_to_row(it):
             co = cm.group(1).strip(" .,|*")
             break
     if not co:
-        cm = re.search(r"(?:\bat\b|@)\s*([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,3})", info or "")
+        cm = re.search(r"(?:\bat\b|@)\s*([A-Z][\w&.'-]*(?:[ \t]+[A-Z][\w&.'-]*){0,3})", info or "")
         if cm:
             co = cm.group(1).strip(" .,|")
+    co_from = "post" if co else ""
     if not co and clean(a.get("type")).lower() == "company":
-        co = name
+        co, co_from = name, "page"
     posted = it.get("postedAt") or {}
     emails = sorted(set(e.rstrip(".") for e in EMAIL_RE.findall(text)))
     return {
-        "source": "LinkedIn post", "title": role, "company": co or name,
+        "source": "LinkedIn post", "title": role, "company": co or name, "company_known": bool(co),
         "location": "", "url": url, "apply_url": url,
         "posted": clean(posted.get("date")) if isinstance(posted, dict) else clean(posted),
         "description": text, "is_remote": bool(re.search(r"\bremote\b|work from home|wfh", text, re.I)),
@@ -663,6 +736,12 @@ def score_post(job, tab, base):
     for word, penalty in base["avoid_in_text"].items():
         if contains(text, word):
             raw += penalty
+    level, notes, why = post_trust(job)
+    if why:
+        return 0, [], "low trust"
+    job["trust"], job["trust_notes"] = level, notes
+    if level == "High":
+        raw += 6
     if job["emails"]:
         raw += 4  # an email to write to is worth a lot for these
     best = sum(sorted(base["keywords"].values(), reverse=True)[:6])
