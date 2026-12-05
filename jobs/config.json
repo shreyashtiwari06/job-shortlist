@@ -427,6 +427,7 @@
       "full_name": "Akanksha Varshney",
       "cv_link": "",
       "apify_token_env": "APIFY_TOKEN_AKANKSHA",
+      "posts_token_env": "APIFY_TOKEN_AKANKSHA_POSTS",
       "post_queries": [
         "hiring java developer gurugram",
         "hiring java developer noida",

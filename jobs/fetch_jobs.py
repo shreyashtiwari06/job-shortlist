@@ -625,9 +625,15 @@ def fetch_linkedin_posts(tab):
     cfg = SETTINGS.get("linkedin_posts") or {}
     if not cfg.get("enabled"):
         return [], ["linkedin posts: switched off in settings"]
-    token = os.environ.get(tab["apify_token_env"], "").strip()
+    env = tab.get("posts_token_env") or tab["apify_token_env"]
+    token = os.environ.get(env, "").strip()
+    note = []
+    if not token and env != tab["apify_token_env"]:
+        note = [f"linkedin posts: {env} is not set, used {tab['apify_token_env']} instead"]
+        env = tab["apify_token_env"]
+        token = os.environ.get(env, "").strip()
     if not token:
-        return [], [f"linkedin posts: {tab['apify_token_env']} is not set, skipped"]
+        return [], note + [f"linkedin posts: {env} is not set, skipped"]
     from apify_client import ApifyClient
 
     per_q = int(cfg.get("max_posts_per_query", 5))
