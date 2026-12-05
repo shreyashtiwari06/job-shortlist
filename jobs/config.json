@@ -215,14 +215,24 @@
         "hiring network devops engineer python"
       ],
       "post_must_have_any": [
-        "network",
-        "networking",
+        "network engineer",
+        "network software",
+        "networking software",
+        "network automation",
+        "network security",
+        "network protocol",
+        "network developer",
+        "networking developer",
         "sd-wan",
         "sdwan",
         "ipsec",
         "vpn",
         "bgp",
-        "routing"
+        "routing",
+        "wi-fi",
+        "wifi",
+        "openwrt",
+        "tcp/ip"
       ]
     },
     {

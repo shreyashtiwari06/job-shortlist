@@ -567,7 +567,8 @@ PROMO_RE = re.compile(r"(recruitment strategy|looking to strengthen your (?:\w+ 
                       r"hire with us|staffing solutions for|what does this mean for employers)", re.I)
 FOREIGN_RE = re.compile(r"\b(europe|germany|belgium|united kingdom|london|hungary|budapest|netherlands|france|poland|warsaw|"
                         r"usa|united states|canada|dubai|uae|singapore|australia|uk|u\.k\.|england|scotland|ir35|hertfordshire|stevenage|"
-                        r"manchester|birmingham|ireland|dublin)\b|\u00a3\s?\d", re.I)
+                        r"manchester|birmingham|ireland|dublin|pakistan|karachi|lahore|islamabad|bangladesh|dhaka|nepal|sri lanka|"
+                        r"georgia|texas|california|new york|florida|philippines|manila|nigeria|kenya)\b|\u00a3\s?\d", re.I)
 NONTECH_RE = re.compile(r"hiring\W+(?:[\w-]+\W+){0,3}?(?:recruiters?|talent acquisition|hr (?:executive|associate|generalist)|"
                         r"sales|bdm|business development|marketing|telecallers?)\b", re.I)
 AGGREGATOR_RE = re.compile(r"(helping job ?seekers|job (?:updates|alerts|openings daily)|jobs? for you|hiring updates|daily jobs|"
