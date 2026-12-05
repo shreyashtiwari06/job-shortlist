@@ -636,7 +636,7 @@ def fetch_linkedin_posts(tab):
         return [], note + [f"linkedin posts: {env} is not set, skipped"]
     from apify_client import ApifyClient
 
-    per_q = int(cfg.get("max_posts_per_query", 5))
+    per_q = int(tab.get("max_posts_per_query", cfg.get("max_posts_per_query", 5)))
     queries = tab["post_queries"]
     n = per_q * len(queries)
     run_input = {"searchQueries": queries, "maxPosts": per_q, "postedLimit": cfg.get("posted_limit", "24h"),
