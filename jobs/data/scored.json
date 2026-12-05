@@ -9743,7 +9743,7 @@
         "Kubernetes",
         "MongoDB"
       ],
-      "message": "Hi Aayushi, I'm Akanksha, a Java backend developer with 3 years on Spring Boot microservices. At Paymonk I built AEPS, BBPS and DMT payment APIs with JWT/RBAC and Redis caching, and at Harij Softech I build audit-workflow and Spring Batch services for a European client. I'd like to apply for the SDE-2 Java Developer role in Gurgaon; my resume is attached. Could you also share which company this is for?",
+      "message": "Hi Aayushi, I'm Akanksha, a Java backend developer with 3 years on Spring Boot microservices. At Paymonk I built AEPS, BBPS and DMT payment APIs with JWT/RBAC and Redis caching, and at Harij Softech I build audit-workflow and Spring Batch services for a European client. I'd like to apply for the SDE-2 Java Developer role in Gurgaon. Could you also share which company this is for?",
       "bullets": [
         "Spring Boot microservices and REST APIs for an audit and compliance platform: audit lifecycle, versioned templates, Draft-Review-Approval workflows",
         "Payments APIs (AEPS, BBPS, DMT) at Paymonk with JWT, RBAC and Redis caching",

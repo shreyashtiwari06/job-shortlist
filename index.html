@@ -340,10 +340,17 @@ footer ul{padding-left:18px;margin:6px 0 0}
   function tabInfo(id){ return (state.data.tabs.filter(function(t){ return t.id===id; })[0]) || {}; }
   function baseTab(id){ return tabInfo(id).base_tab || id; }
 
+  function cvLink(j){ return tabInfo(j.tab).cv_link || tabInfo(baseTab(j.tab)).cv_link || ""; }
+  function withCv(j, msg){
+    var cv = cvLink(j);
+    if(!msg || !cv || msg.indexOf(cv) >= 0) return msg;
+    return msg.replace(/\s*(?:My|my) resume is attached\.?|\s*I've attached my resume\.?/g, "") + "\n\nMy resume: " + cv;
+  }
   function outreachText(j, ai){
     var t = tabInfo(j.tab), name = t.full_name || t.person || "";
     var body = ai.message || ("Hi, I came across the "+j.title+" role at "+j.company+" and would love to be considered. I'd be glad to share more about my experience.");
     if(j.recruiter_name) body = body.replace(/^Hi,/, "Hi " + j.recruiter_name.split(" ")[0] + ",");
+    body = withCv(j, body);
     return { subject: "Application: " + j.title + " - " + name, body: body };
   }
 
@@ -357,12 +364,17 @@ footer ul{padding-left:18px;margin:6px 0 0}
   var refs = load("refs");
   function liPeople(q){ return "https://www.linkedin.com/search/results/people/?keywords=" + encodeURIComponent(q); }
   function refDraft(j, r){
+    var d = refDraft0(j, r);
+    d.body = d.body.replace(/\n\n /g, "\n\n");
+    return d;
+  }
+  function refDraft0(j, r){
     var t = tabInfo(j.tab), me = t.full_name || t.person || "", ai = aiFor(j) || {};
     var hi = r.name ? "Hi " + r.name.trim().split(/\s+/)[0] + "," : "Hi,";
     var rk = r.rkgit ? "I saw that we're both from RKGIT (Raj Kumar Goel Institute of Technology), so I hope you don't mind me reaching out. " : "";
     var pitch = ai.pitch || REF_PITCH[j.tab] || REF_PITCH[baseTab(j.tab)] || "";
     var link = j.url || j.apply_url || "";
-    var cv = t.cv_link ? "My resume: " + t.cv_link + "." : "I've attached my resume.";
+    var cv = cvLink(j) ? "\n\nMy resume: " + cvLink(j) + "\n\n" : "I've attached my resume.";
     if(r.to === "recruiter"){
       return { subject: "Application: " + j.title + " - " + me,
         body: hi + "\n\n" + rk + "I'm interested in the " + j.title + " role at " + j.company + " (" + link + "). " + pitch + "\n\n" +
@@ -394,7 +406,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
       '<input type="text" class="subj" data-rf="subject" value="'+esc(d.subject)+'" style="margin:0 0 8px">' +
       '<textarea data-rf="body">'+esc(d.body)+'</textarea>' +
       '<div class="row"><button class="btn primary" data-rf-gmail>Open in Gmail</button><button class="btn" data-rf-copy>Copy email</button></div>' +
-      '<p class="note">Gmail opens with everything filled in'+(tabInfo(j.tab).cv_link?"":"; attach your resume PDF before sending")+'. Your choices are saved on this device. Keep it to a few referral emails a day.</p>' +
+      '<p class="note">Gmail opens with everything filled in'+(cvLink(j)?"":"; attach your resume PDF before sending")+'. Your choices are saved on this device. Keep it to a few referral emails a day.</p>' +
       '</div></details>';
   }
   function bindRef(li, job){
@@ -418,7 +430,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
       var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) +
         "&su=" + encodeURIComponent(f("subject").value) + "&body=" + encodeURIComponent(f("body").value);
       window.open(url, "_blank", "noopener");
-      toast(to ? (tabInfo(job.tab).cv_link ? "Gmail opened with your email ready." : "Gmail opened. Attach your resume PDF, then send.") : "Gmail opened. Add their email in the To field.");
+      toast(to ? (cvLink(job) ? "Gmail opened with your email ready." : "Gmail opened. Attach your resume PDF, then send.") : "Gmail opened. Add their email in the To field.");
     });
     box.querySelector("[data-rf-copy]").addEventListener("click", function(){
       copy("Subject: " + f("subject").value + "\n\n" + f("body").value).then(function(){ toast("Email copied."); });
@@ -454,7 +466,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
     var kit = "";
     if(ai.message || (ai.bullets && ai.bullets.length)){
       kit = '<details><summary>Application kit</summary><div class="kit">' +
-        (ai.message ? '<h3>Message for recruiter or referral</h3><pre>'+esc(ai.message)+'</pre><button class="btn" data-copy="message">Copy message</button> ' : "") +
+        (ai.message ? '<h3>Message for recruiter or referral</h3><pre>'+esc(withCv(j, ai.message))+'</pre><button class="btn" data-copy="message">Copy message</button> ' : "") +
         (ai.bullets && ai.bullets.length ? '<h3 style="margin-top:14px">Resume points to bring forward</h3><ul>'+ai.bullets.map(function(b){ return "<li>"+esc(b)+"</li>"; }).join("")+'</ul><button class="btn" data-copy="bullets">Copy points</button>' : "") +
         '</div></details>';
     }
@@ -581,7 +593,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
     bindRef(li, job);
     li.querySelector("[data-apply]").addEventListener("click", function(){
       var go = function(){ window.open(job.apply_url || job.url, "_blank", "noopener"); };
-      if(ai.message){ copy(ai.message).then(function(){ toast("Message copied. Paste it in the application."); go(); }); }
+      if(ai.message){ copy(withCv(job, ai.message)).then(function(){ toast("Message copied. Paste it in the application."); go(); }); }
       else go();
       if(!statuses[id]){ setStatus(job, "saved"); li.querySelector("select").value="saved"; }
     });
@@ -593,11 +605,11 @@ footer ul{padding-left:18px;margin:6px 0 0}
     var mailBtn = li.querySelector("[data-mail]");
     if(mailBtn) mailBtn.addEventListener("click", function(){
       var m = outreachText(job, ai), t = tabInfo(job.tab);
-      var body = m.body + "\n\n" + (t.cv_link ? "My resume: " + t.cv_link : "I've attached my resume for your reference.") + "\n\nThanks,\n" + (t.full_name || t.person || "");
+      var body = m.body + "\n\n" + (cvLink(job) ? "" : "I've attached my resume for your reference.\n\n") + "Thanks,\n" + (t.full_name || t.person || "");
       var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(recEmail(job)) +
         "&su=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(body);
       window.open(url, "_blank", "noopener");
-      toast(t.cv_link ? "Gmail opened with your email ready." : "Gmail opened. Attach your resume PDF, then send.");
+      toast(cvLink(job) ? "Gmail opened with your email ready." : "Gmail opened. Attach your resume PDF, then send.");
     });
     li.querySelector("select").addEventListener("change", function(e){
       setStatus(job, e.target.value);
@@ -606,7 +618,7 @@ footer ul{padding-left:18px;margin:6px 0 0}
     });
     li.querySelectorAll("[data-copy]").forEach(function(b){
       b.addEventListener("click", function(){
-        var t = b.dataset.copy==="message" ? ai.message : (ai.bullets||[]).map(function(x){ return "• "+x; }).join("\n");
+        var t = b.dataset.copy==="message" ? withCv(job, ai.message) : (ai.bullets||[]).map(function(x){ return "• "+x; }).join("\n");
         copy(t).then(function(){ toast("Copied."); });
       });
     });
