@@ -9697,6 +9697,31 @@
         "5+ years",
         "Full stack"
       ]
+    },
+    "akanksha-java-posts:ff277c7446b4": {
+      "score": 7.5,
+      "verdict": "Apply",
+      "reason": "VLink Java backend (3-5 years, Gurugram) with Spring Boot microservices, the same role rated Apply on 3 Dec, but this post gives a recruiter email (ankit.malik@vlinkinfo.com), so email him directly. Localisation experience is also asked.",
+      "missing": [
+        "Localisation/i18n",
+        "NoSQL"
+      ],
+      "message": "Hi, I'm Akanksha, a Java backend developer with 3 years on Spring Boot microservices. At Paymonk I built AEPS, BBPS and DMT payment APIs with JWT/RBAC and Redis, and at Harij Softech I build audit-workflow and Spring Batch services for a European client. I'd love to be considered for the Java Backend Developer role at VLink Inc. Could we connect, or could you refer me?",
+      "bullets": [
+        "Spring Boot microservices for an audit and compliance platform: audit lifecycle APIs, versioned templates, Draft-Review-Approval workflows",
+        "Spring Batch/scheduling and notification engine; off-peak jobs cut system load 30%",
+        "Payments APIs (AEPS, BBPS, DMT) at Paymonk with JWT, RBAC and Redis caching",
+        "Refactor with generics and design patterns cut technical debt 70%"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows. I built a Spring Batch and scheduling engine whose off-peak jobs cut system load by 30%."
+    },
+    "akanksha-java-posts:133744d6fa63": {
+      "score": 4,
+      "verdict": "Skip",
+      "reason": "Tech Mahindra 'mega hiring' post across many roles and cities with no specific Java role; not worth an application on its own.",
+      "missing": [
+        "No specific role"
+      ]
     }
   }
 }
