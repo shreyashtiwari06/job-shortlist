@@ -693,6 +693,7 @@ def sample_rows(tab):
 
 def main():
     use_sample = "--sample" in sys.argv
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv[:-1] else ""
     DATA_DIR.mkdir(exist_ok=True)
     old = {"jobs": []}
     if JOBS_FILE.exists():
@@ -709,6 +710,8 @@ def main():
     run_log, new_jobs = [], []
     tabs_by_id = {t["id"]: t for t in CONFIG["tabs"]}
     for tab in CONFIG["tabs"]:
+        if only and tab["id"] != only:
+            continue  # --only <tab>: refresh just that tab, keep everything else as it was
         is_posts = tab.get("kind") == "posts"
         base = tabs_by_id.get(tab.get("base_tab"), tab)
         if use_sample:
@@ -768,10 +771,13 @@ def main():
         if hunter_notes and run_log:
             run_log[-1]["errors"] += [n[:220] for n in hunter_notes[:4]]
 
+    if only:
+        # A one-tab refresh doesn't count as the daily search: keep the old time and other tabs' notes.
+        run_log += [r for r in old.get("run_log", []) if r.get("tab") != only]
     out = {
         "hunter_usage": usage,
-        "updated_at": NOW.isoformat(timespec="minutes"),
-        "date": TODAY,
+        "updated_at": old.get("updated_at") if only and old.get("updated_at") else NOW.isoformat(timespec="minutes"),
+        "date": old.get("date") if only and old.get("date") else TODAY,
         "tabs": [{"id": t["id"], "label": t["label"], "person": t["person"],
                   "full_name": t.get("full_name", t["person"]), "cv_link": t.get("cv_link", ""),
                   "kind": t.get("kind", "jobs"), "base_tab": t.get("base_tab", t["id"])} for t in CONFIG["tabs"]],

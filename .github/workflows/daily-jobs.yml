@@ -15,6 +15,10 @@ on:
         description: "Who started it (manual or vercel-cron)"
         required: false
         default: "manual"
+      only_tab:
+        description: "Refresh just one tab (e.g. akanksha-java-posts); leave empty for all"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -33,6 +37,12 @@ jobs:
       - name: Skip automatic runs if a search already ran in the last 18 hours
         id: guard
         run: |
+          # A push to .github/run-request may ask for one tab only ("only: <tab-id>"); that's a cheap refresh.
+          ONLY="${{ inputs.only_tab }}"
+          if [ "${{ github.event_name }}" = "push" ] && grep -q '^only:' .github/run-request 2>/dev/null; then
+            ONLY=$(grep '^only:' .github/run-request | head -1 | cut -d: -f2 | tr -d ' ')
+          fi
+          echo "only=$ONLY" >> "$GITHUB_OUTPUT"
           LAST=$(python3 -c "import json;print(json.load(open('jobs/data/jobs.json')).get('updated_at',''))")
           RECENT=$(python3 -c "
           import sys
@@ -46,7 +56,10 @@ jobs:
           ")
           AUTO=no
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.source }}" = "vercel-cron" ]; then AUTO=yes; fi
-          if [ "$AUTO" = "yes" ] && [ "$RECENT" = "yes" ]; then
+          if [ -n "$ONLY" ]; then
+            echo "Refreshing only $ONLY."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          elif [ "$AUTO" = "yes" ] && [ "$RECENT" = "yes" ]; then
             echo "A search ran at $LAST, less than 18 hours ago; skipping this automatic run (no double Apify charge)."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
@@ -69,7 +82,8 @@ jobs:
         env:
           APIFY_TOKEN_SHREYASH: ${{ secrets.APIFY_TOKEN_SHREYASH }}
           APIFY_TOKEN_AKANKSHA: ${{ secrets.APIFY_TOKEN_AKANKSHA }}
-        run: python jobs/fetch_jobs.py
+          ONLY: ${{ steps.guard.outputs.only }}
+        run: python jobs/fetch_jobs.py ${ONLY:+--only "$ONLY"}
 
       - name: Save to repo
         if: steps.guard.outputs.skip != 'true'
@@ -84,6 +98,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Jobs for $(TZ=Asia/Kolkata date +%F)"
+            git commit -m "Jobs for $(TZ=Asia/Kolkata date +%F)${{ steps.guard.outputs.only != '' && format(' ({0} only)', steps.guard.outputs.only) || '' }}"
             git push origin main
           fi
