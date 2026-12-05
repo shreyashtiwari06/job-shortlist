@@ -9733,6 +9733,24 @@
         "Seniority"
       ],
       "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows. I implemented JWT auth and RBAC across a multi-tier user hierarchy, with Redis session caching."
+    },
+    "akanksha-java-posts:4737221b9777": {
+      "score": 7.0,
+      "verdict": "Apply",
+      "reason": "SDE-2 Java backend, Gurgaon, 2-5 years, posted by a Patronage HR recruiter for an unnamed IT product company. Stack is a close match: Spring Boot, microservices, REST, MySQL/PostgreSQL, Kafka, Redis, Docker. Email the recruiter directly (aayushi@patronagehr.com). Note they prefer Tier 1/2 colleges, and the client isn't named, so ask which company it is.",
+      "missing": [
+        "Tier 1/2 college preference",
+        "Kubernetes",
+        "MongoDB"
+      ],
+      "message": "Hi Aayushi, I'm Akanksha, a Java backend developer with 3 years on Spring Boot microservices. At Paymonk I built AEPS, BBPS and DMT payment APIs with JWT/RBAC and Redis caching, and at Harij Softech I build audit-workflow and Spring Batch services for a European client. I'd like to apply for the SDE-2 Java Developer role in Gurgaon; my resume is attached. Could you also share which company this is for?",
+      "bullets": [
+        "Spring Boot microservices and REST APIs for an audit and compliance platform: audit lifecycle, versioned templates, Draft-Review-Approval workflows",
+        "Payments APIs (AEPS, BBPS, DMT) at Paymonk with JWT, RBAC and Redis caching",
+        "Spring Batch/scheduling and notification engine; off-peak jobs cut system load 30%",
+        "Design patterns and generics refactor cut technical debt 70%"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%."
     }
   }
 }

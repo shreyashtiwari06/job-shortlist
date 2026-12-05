@@ -541,7 +541,7 @@ SPAM_RE = re.compile(r"\b(internships?|interns|unpaid|freshers?|backdoor|batch(?
 IMMEDIATE_RE = re.compile(r"immediate joiners? only|only immediate joiners?|immediate joiners?\s*\(mandatory\)|joining:?\s*immediate", re.I)
 COMPANY_TEXT_RE = [
     re.compile(r"(?i:company|organi[sz]ation|client)\s*[:\-\u2013]\s*\**([A-Z][\w&.'-]*(?:[ \t]+[A-Z][\w&.'-]*){0,3})"),
-    re.compile(r"\b([A-Z][\w&.'-]+(?:[ \t]+[A-Z][\w&.'-]+){0,2})\s+is\s+(?i:urgently\s+|actively\s+)?(?i:hiring)"),
+    re.compile(r"\b([A-Z][\w&.'-]+(?:[ \t]+[A-Z][\w&.'-]+){0,2})\s+is\s+(?i:urgently\s+|actively\s+)?(?i:hiring|looking\s+for)"),
     re.compile(r"(?i:developers?|engineers?)\s+at\s+([A-Z][\w&.'-]+(?:[ \t]+[A-Z][\w&.'-]+){0,2})"),
 ]
 OTHER_CITIES = ["hyderabad", "chennai", "mumbai", "pune", "kolkata", "ahmedabad", "kochi", "jaipur", "chandigarh",
@@ -556,9 +556,19 @@ PAYMENT_RE = re.compile(r"\b(registration (?:fee|charges?|amount)|security (?:de
                         r"pay(?:ment)? (?:of|for) (?:training|registration|joining)|processing fee|joining fee|paid training|"
                         r"charges? (?:apply|applicable))\b", re.I)
 BAIT_RE = re.compile(r"(comment\s*[\"'“]?\s*interested|like\s*(?:,|and|&)\s*(?:share|repost)|follow (?:me|us|our page) for (?:more )?(?:job|update|opening)|"
-                     r"tag (?:someone|your friends)|repost (?:for|to) (?:reach|help))", re.I)
+                     r"tag (?:someone|your friends)|repost (?:for|to) (?:reach|help)|(?:drop|write|type|put)\s+(?:an?\s+)?[\"'\u201c]?\s*interested|"
+                     r"want the apply link|(?:send|dm) (?:you )?the (?:application |apply )?link|follow \w+.{0,60}?(?:comment|link))", re.I)
+RESHARE_RE = re.compile(r"(i am not a recruiter|i'?m not a recruiter|i share job|join (?:my|our) whats\s?app (?:jobs? )?channel|"
+                        r"whats\s?app (?:jobs? )?channel|#jobnewspost|career alert)", re.I)
+ROUNDUP_RE = re.compile(r"(here are \d+ |opportunity id|talent radar|job round-?up|\bpart \d of \d\b|"
+                        r"\d+ (?:\w+ ){0,2}(?:opportunities|openings|roles|jobs) at (?:startups|top|various|leading))", re.I)
+PROMO_RE = re.compile(r"(recruitment strategy|looking to strengthen your (?:\w+ )?team|we help (?:businesses|companies|employers)|"
+                      r"hire with us|staffing solutions for|what does this mean for employers)", re.I)
+FOREIGN_RE = re.compile(r"\b(europe|germany|belgium|united kingdom|london|hungary|budapest|netherlands|france|poland|warsaw|"
+                        r"usa|united states|canada|dubai|uae|singapore|australia)\b", re.I)
 AGGREGATOR_RE = re.compile(r"(helping job ?seekers|job (?:updates|alerts|openings daily)|jobs? for you|hiring updates|daily jobs|"
-                           r"career (?:coach|guidance)|placement|job ?seekers|\bfollowers\b|job posts?)", re.I)
+                           r"career (?:coach|guidance)|placement|job ?seekers|\bfollowers\b|job posts?|career alert|recruitment updates|"
+                           r"job ?news|across multiple industries)", re.I)
 MEGA_RE = re.compile(r"(mega(?: \w+)? (?:hiring|drive)|bulk hiring|multiple (?:roles|positions|openings)|various (?:roles|positions)|"
                      r"across (?:all )?(?:teams|domains|technologies)|walk-?in drive|hiring for (?:all|multiple) )", re.I)
 ATS_RE = re.compile(r"(https?://\S*(?:careers|/jobs?/|greenhouse\.io|lever\.co|workday|myworkdayjobs|smartrecruiters|"
@@ -613,6 +623,8 @@ def post_trust(job):
         pts -= 2; notes.append("WhatsApp/phone only, no company named")
     if BAIT_RE.search(text):
         pts -= 2; notes.append("engagement bait (comment/like/follow)")
+    if RESHARE_RE.search(text):
+        pts -= 2; notes.append("reshared by a job-sharing account")
     if AGGREGATOR_RE.search(headline) or AGGREGATOR_RE.search(poster):
         pts -= 1; notes.append("shared by a job-sharing page, not the company")
     if MEGA_RE.search(text):
@@ -705,6 +717,10 @@ def score_post(job, tab, base):
         return 0, [], "internship, fresher or referral-farming post"
     if IMMEDIATE_RE.search(text):
         return 0, [], "immediate joiners only"
+    if ROUNDUP_RE.search(text):
+        return 0, [], "round-up of several companies"
+    if PROMO_RE.search(text):
+        return 0, [], "agency advert, not an opening"
     if not any(contains(text, w) for w in tab.get("post_must_have_any", [])):
         return 0, [], "off-target stack"
     for w in base["avoid_in_title"]:
@@ -733,6 +749,8 @@ def score_post(job, tab, base):
         others = [c for c in OTHER_CITIES if contains(text, c)]
         if others:
             return 0, [], "other city"
+        if FOREIGN_RE.search(text):
+            return 0, [], "outside India"
 
     raw, matched = 0, []
     for word, weight in base["keywords"].items():
@@ -809,6 +827,8 @@ def main():
     kept = [j for j in old.get("jobs", []) if j.get("first_seen", "") >= cutoff]
     known_ids = {(j["tab"], j["id"]) for j in kept}
     known_fp = {(j["tab"], fingerprint(j["title"], j["company"])) for j in kept}
+    known_fp |= {(j["tab"], "mail:" + e) for j in kept if j.get("source") == "LinkedIn post"
+                 for e in (j.get("emails") or "").lower().split(", ") if e}
 
     run_log, new_jobs = [], []
     tabs_by_id = {t["id"]: t for t in CONFIG["tabs"]}
@@ -840,6 +860,7 @@ def main():
             fps = [fp]
             if is_posts:  # reposts of the same text, or the same role at the same company, count as one
                 fps.append("post:" + hashlib.sha1(re.sub(r"\W+", "", job["description"].lower())[:300].encode()).hexdigest()[:16])
+                fps += ["mail:" + e for e in (job.get("emails") or "").lower().split(", ") if e]  # same email = same opening
             if (tab["id"], jid) in known_ids or any((tab["id"], f) in known_fp for f in fps):
                 continue
             if is_posts:
