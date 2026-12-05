@@ -44,15 +44,15 @@
   {
    "tab": "akanksha-java-posts",
    "fetched": 25,
-   "new": 2,
+   "new": 0,
    "dropped": {
-    "immediate joiners only": 4,
-    "low trust": 1,
-    "needs 5+ years": 4,
-    "internship, fresher or referral-farming post": 8,
-    "job-seeker post": 3,
+    "internship, fresher or referral-farming post": 11,
+    "needs 10+ years": 1,
+    "immediate joiners only": 2,
+    "needs 5+ years": 3,
+    "needs 6+ years": 2,
     "needs 9+ years": 1,
-    "needs 6+ years": 1
+    "job-seeker post": 3
    },
    "errors": []
   },
