@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "note": "Keys are tab:job id.",
   "jobs": {
     "shreyash-networking:00981952a8e8": {
@@ -10689,6 +10689,764 @@
       "reason": "Bulk-hiring post from RWAVE with no specific matching role.",
       "missing": [
         "Mass-hiring post"
+      ]
+    },
+    "shreyash-networking:2891cab27d57": {
+      "score": 5.0,
+      "verdict": "Maybe",
+      "reason": "Infosys Wi-Fi/DOCSIS router role in Pune: OpenWrt, Wi-Fi, VLAN/QoS and failover overlap, but the core is expert C/C++, RDK-B and DOCSIS firmware.",
+      "missing": [
+        "C/C++ (expert)",
+        "RDK-B",
+        "DOCSIS",
+        "TR-369"
+      ],
+      "pitch": "I'm a Python engineer with nearly 3 years at Benison Technologies building SD-WAN device software on OpenWrt. I've worked on multi-WAN failover, 4G/5G (464XLAT), VLANs, bonding and QoS on OpenWrt. I built high-availability services in Python: health monitoring and automated primary/DR failover and failback across data centers."
+    },
+    "shreyash-networking:6bc49b13c354": {
+      "score": 4.0,
+      "verdict": "Skip",
+      "reason": "AGS Linux/Azure infrastructure admin in Delhi (3-5 years, 8-14 LPA): an operations/sysadmin role, not software. Recruiter Jason Beddow is named.",
+      "missing": [
+        "Azure admin",
+        "Sysadmin ops"
+      ]
+    },
+    "shreyash-networking:b65a59a6f651": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "Alcon network and server operations associate: ops role (Cisco/Juniper, OSPF, STP), not network software.",
+      "missing": [
+        "Enterprise network ops"
+      ]
+    },
+    "shreyash-networking:1bd6506609f7": {
+      "score": 5.0,
+      "verdict": "Maybe",
+      "reason": "YASH Technologies Senior Python role in Pune; the listing shows no details (cookie page only), so check the job page for years and stack.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Python engineer with nearly 3 years at Benison Technologies building SD-WAN device software on OpenWrt. I built high-availability services in Python: health monitoring and automated primary/DR failover and failback across data centers. I've delivered end to end across web UI, backend APIs and device services, with 100+ features shipped and 275+ bugs fixed."
+    },
+    "shreyash-networking:38375a9dcafc": {
+      "score": 1.0,
+      "verdict": "Skip",
+      "reason": "Needs 10+ years and immediate joiners only.",
+      "missing": [
+        "10+ years"
+      ]
+    },
+    "shreyash-networking:ce2472081d63": {
+      "score": 1.0,
+      "verdict": "Skip",
+      "reason": "Cisco technical leader, 9-14 years.",
+      "missing": [
+        "9+ years",
+        "Lead"
+      ]
+    },
+    "shreyash-networking:2961a18dc579": {
+      "score": 2.5,
+      "verdict": "Skip",
+      "reason": "HONHR (a UK HR consultancy) posts the same generic Python role in five cities, entry level, no real company or details; looks like an agency advert.",
+      "missing": []
+    },
+    "shreyash-networking:3ad8bdea188c": {
+      "score": 6.5,
+      "verdict": "Maybe",
+      "reason": "Agiliad Python developer in Pune (2-4 years, 15-20 LPA) is a good fit, but it is a backend API role, not networking; rated Apply on the backend tab, apply once.",
+      "missing": [
+        "Flask/Django in production"
+      ],
+      "pitch": "I'm a Python engineer with nearly 3 years at Benison Technologies building SD-WAN device software on OpenWrt. I've delivered end to end across web UI, backend APIs and device services, with 100+ features shipped and 275+ bugs fixed. I delivered our end-to-end IPsec site-to-site VPN feature on strongSwan, which earned me Employee of the Quarter (Q1 2026)."
+    },
+    "shreyash-networking:2aa96353846a": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "TCS lead network automation role: lead level.",
+      "missing": [
+        "Lead experience",
+        "Ansible/NETCONF"
+      ]
+    },
+    "shreyash-networking:70f11a6d19a2": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "Aeris NOC monitoring engineer in Noida: alarm monitoring and escalation, an operations role.",
+      "missing": [
+        "NOC ops"
+      ]
+    },
+    "shreyash-networking:ff043d7c7962": {
+      "score": 5.0,
+      "verdict": "Maybe",
+      "reason": "Ericsson Senior Software Engineer in Bengaluru with no description; 'Senior' at Ericsson usually means 5+ years, so check the listing.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Python engineer with nearly 3 years at Benison Technologies building SD-WAN device software on OpenWrt. I delivered our end-to-end IPsec site-to-site VPN feature on strongSwan, which earned me Employee of the Quarter (Q1 2026). I built BGP and BFD over IPsec with FRR, with failover in under a second."
+    },
+    "shreyash-networking:002abea503a2": {
+      "score": 6.0,
+      "verdict": "Maybe",
+      "reason": "Telstra network software engineering specialist in Bengaluru; title fits network software but no description, so check years and stack before applying.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Python engineer with nearly 3 years at Benison Technologies building SD-WAN device software on OpenWrt. I delivered our end-to-end IPsec site-to-site VPN feature on strongSwan, which earned me Employee of the Quarter (Q1 2026). I built BGP and BFD over IPsec with FRR, with failover in under a second."
+    },
+    "shreyash-networking:e685edd53ee7": {
+      "score": 1.0,
+      "verdict": "Skip",
+      "reason": "Testing role at 2-5 LPA from an agency, and the requirement is 'not yet active'.",
+      "missing": []
+    },
+    "shreyash-networking-posts:32aab8473dd3": {
+      "score": 1.5,
+      "verdict": "Skip",
+      "reason": "Cisco Meraki L2/L3 network ops role in Japan, 4+ years, CCNP needed.",
+      "missing": [
+        "Abroad",
+        "CCNP",
+        "Meraki"
+      ]
+    },
+    "shreyash-networking-posts:2875901caf24": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "Firewall operations (Palo Alto, FortiGate, Cisco FTD, F5 WAF) shared by a job page with an agency email; ops role, not software.",
+      "missing": [
+        "Firewall admin"
+      ]
+    },
+    "shreyash-networking-posts:63ef59b5b296": {
+      "score": 2.0,
+      "verdict": "Skip",
+      "reason": "Tier 2 NetScaler/F5 operations support with a personal Gmail contact; ops role.",
+      "missing": [
+        "NetScaler/F5"
+      ]
+    },
+    "shreyash-networking-posts:9446dee4f929": {
+      "score": 1.5,
+      "verdict": "Skip",
+      "reason": "QuadraTech (Egypt) senior CCNP network engineer for system integration projects; abroad and ops.",
+      "missing": [
+        "Abroad",
+        "CCNP"
+      ]
+    },
+    "shreyash-networking-posts:1d1d5b5e60b1": {
+      "score": 2.0,
+      "verdict": "Skip",
+      "reason": "IELEKTRON automotive Bluetooth/Wi-Fi embedded role in Pune: C/C++ and AOSP, immediate to 15 days notice.",
+      "missing": [
+        "C/C++",
+        "AOSP",
+        "Notice period"
+      ]
+    },
+    "shreyash-backend:87535bc08842": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "Xeroadss senior Python developer needs 5+ years.",
+      "missing": [
+        "5+ years"
+      ]
+    },
+    "shreyash-backend:2fb0078f5ec7": {
+      "score": 1.5,
+      "verdict": "Skip",
+      "reason": "AARK trading data and AI consultant needs 8+ years.",
+      "missing": [
+        "8+ years"
+      ]
+    },
+    "shreyash-backend:7b4c9bf60cbb": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "Infinite Locus 'SDE - Campus' is a fresher hiring role with a full-stack (React/Node) mix.",
+      "missing": [
+        "Fresher level"
+      ]
+    },
+    "shreyash-backend:1bd6506609f7": {
+      "score": 5.0,
+      "verdict": "Maybe",
+      "reason": "YASH Technologies Senior Python role in Pune; the listing shows no details, so check years and stack.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I built high-availability services in Python: health monitoring and automated primary/DR failover and failback across data centers. I've delivered end to end across web UI, backend APIs and device services, with 100+ features shipped and 275+ bugs fixed. I'm also building a FastAPI + PostgreSQL project to strengthen that side."
+    },
+    "shreyash-backend:9ada224c5df3": {
+      "score": 6.0,
+      "verdict": "Maybe",
+      "reason": "MySivi senior backend in Bangalore (Django/FastAPI, PostgreSQL, Docker, Kubernetes); good stack match but 'Senior' and no years shown.",
+      "missing": [
+        "FastAPI/Django in production",
+        "Docker/Kubernetes"
+      ],
+      "pitch": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I've delivered end to end across web UI, backend APIs and device services, with 100+ features shipped and 275+ bugs fixed. I built an event-driven asyncio service on Kafka that streams security alerts to the cloud, with TLS/mTLS and automatic rollback. I'm also building a FastAPI + PostgreSQL project to strengthen that side."
+    },
+    "shreyash-backend:3ad8bdea188c": {
+      "score": 7.5,
+      "verdict": "Apply",
+      "reason": "Agiliad Python developer in Pune, 2-4 years, 15-20 LPA: REST APIs, unit tests and backend services fit, at a chip-to-cloud product engineering firm.",
+      "missing": [
+        "Flask/Django in production"
+      ],
+      "message": "Hi, I'm Shreyash, a Python backend engineer with nearly 3 years at Benison Technologies. I built an event-driven asyncio service on Kafka with TLS/mTLS and automatic rollback, plus HA failover services and a runtime config-management service. I'm interested in the Python Developer role at Agiliad and would value a quick chat or a referral.",
+      "bullets": [
+        "Event-driven Python asyncio service on Kafka streaming security alerts to the cloud and applying verified rule updates, with TLS/mTLS and automatic rollback",
+        "Configuration management service applying centrally pushed config at runtime, with backup and auto-restore",
+        "Fixed a restart deadlock between two services: recovery from over a minute to a few seconds",
+        "End-to-end delivery across web UI, backend APIs and device services: 20+ hardware models, 100+ features, 275+ bugs fixed, unit tests"
+      ],
+      "pitch": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I've delivered end to end across web UI, backend APIs and device services, with 100+ features shipped and 275+ bugs fixed. I delivered our end-to-end IPsec site-to-site VPN feature on strongSwan, which earned me Employee of the Quarter (Q1 2026)."
+    },
+    "shreyash-backend:c6bcb4aaa77d": {
+      "score": 5.5,
+      "verdict": "Maybe",
+      "reason": "Cspar remote Python Django developer, no details shown; Django in production is a gap.",
+      "missing": [
+        "Django in production"
+      ],
+      "pitch": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I've delivered end to end across web UI, backend APIs and device services, with 100+ features shipped and 275+ bugs fixed. I built an event-driven asyncio service on Kafka that streams security alerts to the cloud, with TLS/mTLS and automatic rollback."
+    },
+    "shreyash-backend:4c3da8abc98b": {
+      "score": 6.0,
+      "verdict": "Maybe",
+      "reason": "HCLTech senior Python microservices and cloud developer in Noida; good city and stack, but 'Senior' and cloud may mean 5+ years.",
+      "missing": [
+        "AWS/GCP",
+        "Docker/Kubernetes"
+      ],
+      "pitch": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I built an event-driven asyncio service on Kafka that streams security alerts to the cloud, with TLS/mTLS and automatic rollback. I built high-availability services in Python: health monitoring and automated primary/DR failover and failback across data centers."
+    },
+    "shreyash-backend:2140961ff855": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "CoffeeBeans senior data engineer (Spark, Databricks): data/ETL role.",
+      "missing": [
+        "Spark",
+        "Databricks"
+      ]
+    },
+    "shreyash-backend:5ad7db44f161": {
+      "score": 2.5,
+      "verdict": "Skip",
+      "reason": "InovarTech Python lead: lead role.",
+      "missing": [
+        "Lead"
+      ]
+    },
+    "shreyash-backend:240b7d361af9": {
+      "score": 2.5,
+      "verdict": "Skip",
+      "reason": "WNS actuarial analyst using Python/VBA: not a backend role.",
+      "missing": [
+        "Actuarial"
+      ]
+    },
+    "shreyash-backend:c898ffd56c01": {
+      "score": 5.5,
+      "verdict": "Maybe",
+      "reason": "Teamware Solutions Python developer in Bengaluru (staffing firm), no details shown; check years and client.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I built an event-driven asyncio service on Kafka that streams security alerts to the cloud, with TLS/mTLS and automatic rollback. I built high-availability services in Python: health monitoring and automated primary/DR failover and failback across data centers."
+    },
+    "shreyash-backend:5c19de3b8536": {
+      "score": 1.0,
+      "verdict": "Skip",
+      "reason": "Pay around 16,000 a month with an age limit: very low pay.",
+      "missing": []
+    },
+    "shreyash-backend:2961a18dc579": {
+      "score": 2.5,
+      "verdict": "Skip",
+      "reason": "HONHR (UK HR consultancy) posts the same generic role in five cities; looks like an agency advert.",
+      "missing": []
+    },
+    "shreyash-backend:4aad9767ac87": {
+      "score": 2.5,
+      "verdict": "Skip",
+      "reason": "HONHR generic multi-city backend listing; same advert pattern as their other posts.",
+      "missing": []
+    },
+    "shreyash-backend:84c7e75c04ce": {
+      "score": 2.0,
+      "verdict": "Skip",
+      "reason": "HONHR generic multi-city software developer listing.",
+      "missing": []
+    },
+    "shreyash-backend:33f1e305abf9": {
+      "score": 6.5,
+      "verdict": "Maybe",
+      "reason": "HyrEzy SDE II backend in Bangalore (hybrid); probably the same cybersecurity SaaS role already rated Apply earlier, so apply once.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I've delivered end to end across web UI, backend APIs and device services, with 100+ features shipped and 275+ bugs fixed. I built an event-driven asyncio service on Kafka that streams security alerts to the cloud, with TLS/mTLS and automatic rollback."
+    },
+    "shreyash-backend:3792a502086d": {
+      "score": 5.0,
+      "verdict": "Maybe",
+      "reason": "Vyas Business Consulting remote back-end developer, no details shown.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I built an event-driven asyncio service on Kafka that streams security alerts to the cloud, with TLS/mTLS and automatic rollback. I built high-availability services in Python: health monitoring and automated primary/DR failover and failback across data centers."
+    },
+    "shreyash-backend:99ab7292d879": {
+      "score": 6.0,
+      "verdict": "Maybe",
+      "reason": "Ema (AI startup) backend software engineer in Bengaluru, no description shown; check years and stack.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I've delivered end to end across web UI, backend APIs and device services, with 100+ features shipped and 275+ bugs fixed. I built an event-driven asyncio service on Kafka that streams security alerts to the cloud, with TLS/mTLS and automatic rollback."
+    },
+    "shreyash-backend:53b88ff70b54": {
+      "score": 2.5,
+      "verdict": "Skip",
+      "reason": "Toyota Tsusho embedded C/microcontroller role (CAN, SPI, I2C).",
+      "missing": [
+        "Embedded C"
+      ]
+    },
+    "shreyash-backend:1dceb321f022": {
+      "score": 2.0,
+      "verdict": "Skip",
+      "reason": "Powai Labs system software/TL in Mumbai: C/C++, compilers and OS, plus team lead.",
+      "missing": [
+        "C/C++",
+        "Compilers"
+      ]
+    },
+    "shreyash-backend-posts:2e8508fd6259": {
+      "score": 3.5,
+      "verdict": "Skip",
+      "reason": "Rails-to-Python migration role in Pune (2-4 years) for an agency client; Ruby on Rails is mandatory.",
+      "missing": [
+        "Ruby on Rails",
+        "Agentic AI"
+      ]
+    },
+    "shreyash-backend-posts:25a39e0b9632": {
+      "score": 3.5,
+      "verdict": "Skip",
+      "reason": "Techopus Rails + Python + agentic AI role in Pune; same opening as the Vextara post and Rails is mandatory.",
+      "missing": [
+        "Ruby on Rails",
+        "Agentic AI"
+      ]
+    },
+    "shreyash-backend-posts:99b176c1df7e": {
+      "score": 6.5,
+      "verdict": "Maybe",
+      "reason": "Same Cisco 'Backend & AI Integration' role already rated Apply on the backend tab; this copy is shared by an upskilling page, so apply once on Cisco careers.",
+      "missing": [
+        "LLM/RAG",
+        "FastAPI",
+        "Docker/Kubernetes"
+      ],
+      "pitch": "I'm a Python backend engineer with nearly 3 years at Benison Technologies. I built an event-driven asyncio service on Kafka that streams security alerts to the cloud, with TLS/mTLS and automatic rollback. I've delivered end to end across web UI, backend APIs and device services, with 100+ features shipped and 275+ bugs fixed. I'm also building a FastAPI + PostgreSQL project to strengthen that side."
+    },
+    "shreyash-backend-posts:dc9de7b7721b": {
+      "score": 1.5,
+      "verdict": "Skip",
+      "reason": "Java trading-systems role: wrong stack for this tab.",
+      "missing": [
+        "Java"
+      ]
+    },
+    "shreyash-backend-posts:dfb4cf0a8eba": {
+      "score": 4.0,
+      "verdict": "Skip",
+      "reason": "BootLabs AI developer in Bangalore, 4-6 years, GCP Vertex AI, Gemini and Google ADK.",
+      "missing": [
+        "4+ years",
+        "GCP",
+        "LLM/RAG"
+      ]
+    },
+    "shreyash-backend-posts:412c9bf5b774": {
+      "score": 2.5,
+      "verdict": "Skip",
+      "reason": "C-Zentrix Perl developer, 6 months to 2 years: junior and Perl-first.",
+      "missing": [
+        "Perl"
+      ]
+    },
+    "shreyash-backend-posts:4277b3ca54e2": {
+      "score": 0.5,
+      "verdict": "Skip",
+      "reason": "A student's learning post, not a job.",
+      "missing": []
+    },
+    "shreyash-backend-posts:46b8ec5e22f1": {
+      "score": 0.5,
+      "verdict": "Skip",
+      "reason": "Recruitment agency advert looking for clients, no role.",
+      "missing": []
+    },
+    "shreyash-backend-posts:56bdb33dbff4": {
+      "score": 1.0,
+      "verdict": "Skip",
+      "reason": "Automotive validation and pen-testing roles (CAN, UDS); off-target.",
+      "missing": [
+        "Automotive"
+      ]
+    },
+    "shreyash-backend-posts:129c3c88ef2f": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "Peoplefy (agency) IT engineer for application/production support with Splunk and Dynatrace: support role.",
+      "missing": [
+        "Splunk",
+        "Dynatrace",
+        "Azure"
+      ]
+    },
+    "shreyash-backend-posts:fdc17d054d62": {
+      "score": 0.5,
+      "verdict": "Skip",
+      "reason": "A freelancer's self-promotion post, not a job.",
+      "missing": []
+    },
+    "shreyash-backend-posts:5f9a54bca875": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "Bixby agent 'developer' in Noida is really LLM response evaluation and data work, not backend.",
+      "missing": [
+        "LLM evaluation"
+      ]
+    },
+    "akanksha-java:a068763abea6": {
+      "score": 6.5,
+      "verdict": "Maybe",
+      "reason": "Birlasoft Java API developer in Bengaluru: Spring Boot, JWT/RBAC and REST fit well, but it asks for senior API design, mentoring, Azure and GitHub Copilot; years not stated.",
+      "missing": [
+        "Azure",
+        "OAuth2/OIDC",
+        "Resilience4j",
+        "Mentoring"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows. I implemented JWT auth and RBAC across a multi-tier user hierarchy, with Redis session caching."
+    },
+    "akanksha-java:ab0632d7ed67": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "Kobie senior engineer needs 6+ years and Angular.",
+      "missing": [
+        "6+ years",
+        "Angular"
+      ]
+    },
+    "akanksha-java:b32298434a45": {
+      "score": 7.5,
+      "verdict": "Apply",
+      "reason": "Telstra Software Engineer II in Bengaluru: Java 11/17, Spring Boot microservices, JWT/OAuth and PostgreSQL/MySQL match; the listed email is Telstra's accessibility inbox, not a recruiter.",
+      "missing": [
+        "AWS (ECS, Lambda)",
+        "React/Node",
+        "New Relic"
+      ],
+      "message": "Hi, I'm Akanksha, a Java backend developer with 3 years on Spring Boot microservices. At Paymonk I built AEPS, BBPS and DMT payment APIs with JWT/RBAC and Redis, and at Harij Softech I build audit-workflow and Spring Batch services for a European client. I'd love to be considered for the Software Engineer II role at Telstra. Could we connect, or could you refer me?",
+      "bullets": [
+        "Spring Boot microservices for a factory audit and compliance platform: audit lifecycle APIs, versioned template builder, Draft-Review-Approval workflows",
+        "JWT auth and RBAC across a multi-tier hierarchy with Redis session caching; hierarchical commission distribution and reconciliation reports",
+        "Batch and notification engine with Spring Batch/scheduling; off-peak jobs cut system load 30% and real-time alerts reduced SLA breaches",
+        "Refactor with generics and design patterns cut technical debt 70%"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows. I built a Spring Batch and scheduling engine whose off-peak jobs cut system load by 30%."
+    },
+    "akanksha-java:6dfd9fff6168": {
+      "score": 1.5,
+      "verdict": "Skip",
+      "reason": "ZoomInfo senior engineer needs 8+ years.",
+      "missing": [
+        "8+ years"
+      ]
+    },
+    "akanksha-java:1e8f413a1c87": {
+      "score": 7.0,
+      "verdict": "Apply",
+      "reason": "Oolka (credit-score fintech) backend engineer in Bangalore on Java, Spring Boot, MySQL and PostgreSQL; her payments background fits, but years aren't shown, so check the listing.",
+      "missing": [
+        "Python (listed)",
+        "Years not shown"
+      ],
+      "message": "Hi, I'm Akanksha, a Java backend developer with 3 years on Spring Boot microservices. At Paymonk I built AEPS, BBPS and DMT payment APIs with JWT/RBAC and Redis, and at Harij Softech I build audit-workflow and Spring Batch services for a European client. I'd love to be considered for the Backend Engineer role at Oolka. Could we connect, or could you refer me?",
+      "bullets": [
+        "Fintech payment APIs at Paymonk: AEPS, BBPS, DMT, recharge, Aadhaar Pay, wallet-to-bank payout; real-time AEPS with live document capture cut fraud risk 25%",
+        "JWT auth and RBAC across a multi-tier hierarchy with Redis session caching; hierarchical commission distribution and reconciliation reports",
+        "Parameter-driven calculation engine for a supplier platform cut manual calculations 80%",
+        "Refactor with generics and design patterns cut technical debt 70%"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%."
+    },
+    "akanksha-java:4c8429e39b90": {
+      "score": 5.5,
+      "verdict": "Maybe",
+      "reason": "Newgen Java developer, 2-5 years, Spring Boot microservices fit, but it's in Mumbai (not her city) with customer-facing shifts.",
+      "missing": [
+        "Mumbai location",
+        "Oracle"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%."
+    },
+    "akanksha-java:d340b8348d91": {
+      "score": 5.0,
+      "verdict": "Maybe",
+      "reason": "3i Infotech Java developer, 2-3 years, but in Thane and mixes maintenance and production support.",
+      "missing": [
+        "Thane location",
+        "Support work"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%."
+    },
+    "akanksha-java:083ec1d7dcf6": {
+      "score": 1.0,
+      "verdict": "Skip",
+      "reason": "Optum lead role, 10-16 years.",
+      "missing": [
+        "10+ years",
+        "Lead"
+      ]
+    },
+    "akanksha-java:53dc471e5470": {
+      "score": 4.5,
+      "verdict": "Skip",
+      "reason": "JPMorgan Software Engineer III is Java full stack with React and AWS: frontend-heavy for her.",
+      "missing": [
+        "React",
+        "AWS"
+      ]
+    },
+    "akanksha-java:a48414e778c4": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "Macquarie Master Data role is Python, AWS data pipelines and Angular/React, not Java.",
+      "missing": [
+        "Python",
+        "AWS",
+        "Angular/React"
+      ]
+    },
+    "akanksha-java:f13776f9e986": {
+      "score": 6.0,
+      "verdict": "Maybe",
+      "reason": "Bravura Solutions Java developer in Gurgaon (Hibernate, SQL) but older JSF/JSP stack; years not shown.",
+      "missing": [
+        "JSF/JSP"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows."
+    },
+    "akanksha-java:c649434f98a7": {
+      "score": 4.0,
+      "verdict": "Skip",
+      "reason": "Xoriant/Maplelabs walk-in in Bengaluru on 12 Dec, 3-7 years, but notice period must be immediate to 15 days.",
+      "missing": [
+        "Notice period"
+      ]
+    },
+    "akanksha-java:ea7f540757ae": {
+      "score": 5.5,
+      "verdict": "Maybe",
+      "reason": "Zingg remote backend engineer, Java with Scala; Scala may be the main stack.",
+      "missing": [
+        "Scala"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows."
+    },
+    "akanksha-java:ec123bdcc874": {
+      "score": 2.5,
+      "verdict": "Skip",
+      "reason": "Mphasis lead Java developer: lead role.",
+      "missing": [
+        "Lead"
+      ]
+    },
+    "akanksha-java:d531bdaa9079": {
+      "score": 6.0,
+      "verdict": "Maybe",
+      "reason": "EdgeVerve (Infosys finance products) Java engineer in Bengaluru, no details; banking-product angle could suit her, check years.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows."
+    },
+    "akanksha-java:520af93819fd": {
+      "score": 6.0,
+      "verdict": "Maybe",
+      "reason": "Bridgestone Java backend engineer in Bengaluru, no details; check years and stack.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows."
+    },
+    "akanksha-java:267374e201f6": {
+      "score": 3.5,
+      "verdict": "Skip",
+      "reason": "QuEST Global 'Technical Expert' Java/Angular: senior and Angular-heavy.",
+      "missing": [
+        "Angular",
+        "Seniority"
+      ]
+    },
+    "akanksha-java:d64d8bf8d104": {
+      "score": 5.0,
+      "verdict": "Maybe",
+      "reason": "NTT Data backend developer in Bangalore, Java with Node.js listed; no details.",
+      "missing": [
+        "Node.js"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%. I built a Spring Batch and scheduling engine whose off-peak jobs cut system load by 30%."
+    },
+    "akanksha-java:b34d673904d0": {
+      "score": 7.0,
+      "verdict": "Apply",
+      "reason": "Home Credit India (consumer lending) Java software engineer in Gurgaon; her fintech payments work fits, but years aren't shown, so check the listing.",
+      "missing": [
+        "Years not shown"
+      ],
+      "message": "Hi, I'm Akanksha, a Java backend developer with 3 years on Spring Boot microservices. At Paymonk I built AEPS, BBPS and DMT payment APIs with JWT/RBAC and Redis, and at Harij Softech I build audit-workflow and Spring Batch services for a European client. I'd love to be considered for the Java Software Engineer role at Home Credit India. Could we connect, or could you refer me?",
+      "bullets": [
+        "Fintech payment APIs at Paymonk: AEPS, BBPS, DMT, recharge, Aadhaar Pay, wallet-to-bank payout; real-time AEPS with live document capture cut fraud risk 25%",
+        "JWT auth and RBAC across a multi-tier hierarchy with Redis session caching; hierarchical commission distribution and reconciliation reports",
+        "Batch and notification engine with Spring Batch/scheduling; off-peak jobs cut system load 30% and real-time alerts reduced SLA breaches",
+        "Parameter-driven calculation engine for a supplier platform cut manual calculations 80%"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows."
+    },
+    "akanksha-java:d32947210ca4": {
+      "score": 6.5,
+      "verdict": "Maybe",
+      "reason": "NatWest Java software engineer in Bangalore (banking), no details shown; check years. Same as the Grupo RBS listing, apply to one.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows."
+    },
+    "akanksha-java:f2bf3eff7f9e": {
+      "score": 5.5,
+      "verdict": "Maybe",
+      "reason": "Grupo RBS (NatWest Group) Java engineer, Bangalore/Chennai; likely the same opening as the NatWest listing, apply to one.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows."
+    },
+    "akanksha-java:719d36d7ab0d": {
+      "score": 3.5,
+      "verdict": "Skip",
+      "reason": "QuEST Global Java role needing semiconductor equipment experience.",
+      "missing": [
+        "Semiconductor domain"
+      ]
+    },
+    "akanksha-java:4aad9767ac87": {
+      "score": 2.5,
+      "verdict": "Skip",
+      "reason": "HONHR generic multi-city backend listing from a UK HR consultancy; looks like an agency advert.",
+      "missing": []
+    },
+    "akanksha-java:84c7e75c04ce": {
+      "score": 2.0,
+      "verdict": "Skip",
+      "reason": "HONHR generic multi-city software developer listing.",
+      "missing": []
+    },
+    "akanksha-java:bd2864c3e35b": {
+      "score": 5.0,
+      "verdict": "Maybe",
+      "reason": "Accenture custom software engineer in Gurugram, no details; the stack may not be Java.",
+      "missing": [
+        "Unknown"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows."
+    },
+    "akanksha-java-posts:13d5796447bf": {
+      "score": 4.0,
+      "verdict": "Skip",
+      "reason": "Senior Java developer / tech lead in Gurgaon for a fintech low-code platform: 4+ years and leading, via an agency.",
+      "missing": [
+        "4+ years",
+        "Lead",
+        "Event sourcing/SAGA"
+      ]
+    },
+    "akanksha-java-posts:dc9de7b7721b": {
+      "score": 6.0,
+      "verdict": "Maybe",
+      "reason": "Java trading/order-management systems role in Noida/Gurgaon via Natalie Consultants (email in post); Spring Boot and Kafka fit, but trading-system experience is required and years aren't stated.",
+      "missing": [
+        "Trading/OMS",
+        "Multithreading at scale"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows."
+    },
+    "akanksha-java-posts:2546a87bb255": {
+      "score": 8.5,
+      "verdict": "Apply",
+      "reason": "Satin Creditcare (RBI-registered NBFC) Java backend developer in Gurugram, 2-4 years, onsite: Core Java, Spring Boot, Hibernate, REST and fintech exactly match. Posted by Ayushi Pandey (Corporate HR), who asks for a DM with CTC, expected CTC, notice period and location.",
+      "missing": [
+        "Oracle",
+        "JUnit/Mockito depth"
+      ],
+      "message": "Hi, I'm Akanksha, a Java backend developer with 3 years on Spring Boot microservices. At Paymonk I built AEPS, BBPS and DMT payment APIs with JWT/RBAC and Redis, and at Harij Softech I build audit-workflow and Spring Batch services for a European client. I'd love to be considered for the Java Backend Developer role at Satin Creditcare. Could we connect, or could you refer me?",
+      "bullets": [
+        "Fintech payment APIs at Paymonk: AEPS, BBPS, DMT, recharge, Aadhaar Pay, wallet-to-bank payout; real-time AEPS with live document capture cut fraud risk 25%",
+        "JWT auth and RBAC across a multi-tier hierarchy with Redis session caching; hierarchical commission distribution and reconciliation reports",
+        "Batch and notification engine with Spring Batch/scheduling; off-peak jobs cut system load 30% and real-time alerts reduced SLA breaches",
+        "Refactor with generics and design patterns cut technical debt 70%"
+      ],
+      "pitch": "I'm a Java backend developer with 3 years building Spring Boot microservices. At Paymonk I built fintech payment APIs (AEPS, BBPS, DMT, payouts), including real-time AEPS with live document capture that cut fraud risk by 25%. At Harij Softech I work on an audit and compliance platform: audit lifecycle APIs, a versioned template builder and Draft-Review-Approval workflows."
+    },
+    "akanksha-java-posts:95432cf3b335": {
+      "score": 1.0,
+      "verdict": "Skip",
+      "reason": "CMCGlobal senior Java role in Ho Chi Minh City (Vietnam), 4+ years.",
+      "missing": [
+        "Abroad",
+        "4+ years"
+      ]
+    },
+    "akanksha-java-posts:2489e866a684": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "Mphasis referral post for a tech/module lead, 4-6 years, AWS.",
+      "missing": [
+        "Lead",
+        "4+ years",
+        "AWS"
+      ]
+    },
+    "akanksha-java-posts:5a346ef606c4": {
+      "score": 1.0,
+      "verdict": "Skip",
+      "reason": "Round-up of several companies' roles, mostly data and design; not a single matching role.",
+      "missing": []
+    },
+    "akanksha-java-posts:a4ff1b14ae9b": {
+      "score": 3.0,
+      "verdict": "Skip",
+      "reason": "WillWare IBM Sterling OMS developer: Sterling OMS is the must-have.",
+      "missing": [
+        "IBM Sterling OMS"
+      ]
+    },
+    "akanksha-java-posts:6293d8735faa": {
+      "score": 4.5,
+      "verdict": "Skip",
+      "reason": "Google YouTube web solutions engineer, shared by a marketer: full-stack with JS/TS; if interested, apply only on Google careers, not via the post.",
+      "missing": [
+        "Full-stack/TypeScript"
       ]
     }
   }
