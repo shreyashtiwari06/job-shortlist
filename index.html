@@ -384,6 +384,28 @@ footer ul{padding-left:18px;margin:6px 0 0}
       body: hi + "\n\n" + rk + "I'm applying for the " + j.title + " role at " + j.company + " (" + link + "). " + pitch + "\n\n" +
         "Would you be open to referring me for this role? " + cv + " If you're not the right person, a pointer to someone in the team would mean a lot too.\n\nThank you for your time,\n" + me };
   }
+  // Phones: Gmail's web compose link loses To/subject/body when it hands over to the app,
+  // so open the mail app directly (Gmail app on iPhone if installed, else mailto:).
+  var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var IS_MOBILE = IS_IOS || /Android|Mobi/i.test(navigator.userAgent);
+  function openMail(to, subject, body){
+    var e = encodeURIComponent;
+    if(!IS_MOBILE){
+      window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + e(to) + "&su=" + e(subject) + "&body=" + e(body), "_blank", "noopener");
+      return;
+    }
+    copy("Subject: " + subject + "\n\n" + body);   // safety net if the app doesn't fill something
+    var mailto = "mailto:" + e(to) + "?subject=" + e(subject) + "&body=" + e(body);
+    if(IS_IOS){
+      var left = false, onHide = function(){ left = true; };
+      document.addEventListener("visibilitychange", onHide, {once: true});
+      location.href = "googlegmail:///co?to=" + e(to) + "&subject=" + e(subject) + "&body=" + e(body);
+      setTimeout(function(){ if(!left && document.visibilityState === "visible") location.href = mailto; }, 1500);
+    } else {
+      location.href = mailto;
+    }
+  }
+
   function refHTML(j){
     var r = refs[j.tab+":"+j.id] || {}, co = j.company || "";
     if(j.source==="LinkedIn post" && !refs[j.tab+":"+j.id]){  // the author is usually the one hiring
@@ -427,10 +449,8 @@ footer ul{padding-left:18px;margin:6px 0 0}
     box.querySelectorAll('[data-rf="to"]').forEach(function(x){ x.addEventListener("change", function(){ edited = false; update(); }); });
     box.querySelector("[data-rf-gmail]").addEventListener("click", function(){
       var to = f("email").value.trim();
-      var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) +
-        "&su=" + encodeURIComponent(f("subject").value) + "&body=" + encodeURIComponent(f("body").value);
-      window.open(url, "_blank", "noopener");
-      toast(to ? (cvLink(job) ? "Gmail opened with your email ready." : "Gmail opened. Attach your resume PDF, then send.") : "Gmail opened. Add their email in the To field.");
+      openMail(to, f("subject").value, f("body").value);
+      toast((IS_MOBILE ? "Opening your mail app (email also copied). " : "Gmail opened. ") + (to ? (cvLink(job) ? "Your email is ready." : "Attach your resume PDF, then send.") : "Add their email in the To field."));
     });
     box.querySelector("[data-rf-copy]").addEventListener("click", function(){
       copy("Subject: " + f("subject").value + "\n\n" + f("body").value).then(function(){ toast("Email copied."); });
@@ -606,10 +626,8 @@ footer ul{padding-left:18px;margin:6px 0 0}
     if(mailBtn) mailBtn.addEventListener("click", function(){
       var m = outreachText(job, ai), t = tabInfo(job.tab);
       var body = m.body + "\n\n" + (cvLink(job) ? "" : "I've attached my resume for your reference.\n\n") + "Thanks,\n" + (t.full_name || t.person || "");
-      var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(recEmail(job)) +
-        "&su=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(body);
-      window.open(url, "_blank", "noopener");
-      toast(cvLink(job) ? "Gmail opened with your email ready." : "Gmail opened. Attach your resume PDF, then send.");
+      openMail(recEmail(job), m.subject, body);
+      toast((IS_MOBILE ? "Opening your mail app (email also copied). " : "Gmail opened. ") + (cvLink(job) ? "Your email is ready." : "Attach your resume PDF, then send."));
     });
     li.querySelector("select").addEventListener("change", function(e){
       setStatus(job, e.target.value);
